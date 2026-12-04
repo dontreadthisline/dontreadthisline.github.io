@@ -32,7 +32,7 @@ const done = field.books.filter((b) => b.href).length;
   </div>
   <div class="flatest">
     <span class="fl-label">最新</span>
-    <span class="fl-title">{field.books[0].title}</span>
+    <span class="fl-title">{field.books[0]?.title ?? '还没开始攒'}</span>
     <Scribble kind="arr24" />
   </div>
 </a>

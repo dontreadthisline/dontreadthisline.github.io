@@ -1,7 +1,7 @@
 // sketch 主题 — 领域徽记 SVG 资产。
 // 形状与描边即风格本体，换主题时整文件替换。
 // 上色类名（emb-*）定义在主题 elements.css。
-export type EmblemKey = 'riemann' | 'nabla' | 'graph' | 'globe' | 'book';
+export type EmblemKey = 'riemann' | 'nabla' | 'graph' | 'globe' | 'attn' | 'lambda' | 'book';
 
 export const emblems: Record<EmblemKey, string> = {
   // 黎曼和：曲线下的一排矩形
@@ -54,6 +54,29 @@ export const emblems: Record<EmblemKey, string> = {
     <path d="M68 104 C 92 60, 150 64, 174 46" class="emb-route" />
     <circle cx="68" cy="104" r="5.5" class="emb-pin" />
     <circle cx="174" cy="46" r="5.5" class="emb-pin" />
+  </svg>`,
+
+  // 自注意力：query token 与序列的连线
+  attn: `<svg class="emblem-svg" viewBox="0 0 240 160" fill="none" aria-hidden="true">
+    <rect x="28" y="118" width="26" height="26" class="emb-token" />
+    <rect x="62" y="118" width="26" height="26" class="emb-token" />
+    <rect x="96" y="118" width="26" height="26" class="emb-token hit" />
+    <rect x="130" y="118" width="26" height="26" class="emb-token" />
+    <rect x="164" y="118" width="26" height="26" class="emb-token" />
+    <rect x="96" y="26" width="26" height="26" class="emb-token q" />
+    <path d="M109 52 C 82 76, 58 94, 44 118" class="emb-link" />
+    <path d="M109 52 C 100 76, 80 94, 76 118" class="emb-link" />
+    <path d="M109 52 L 109 118" class="emb-link strong" />
+    <path d="M109 52 C 122 76, 140 94, 141 118" class="emb-link" />
+    <path d="M109 52 C 136 76, 162 94, 174 118" class="emb-link" />
+  </svg>`,
+
+  // 手绘 λ + 归约注记
+  lambda: `<svg class="emblem-svg" viewBox="0 0 240 160" fill="none" aria-hidden="true">
+    <path d="M148 20 C 143 40, 136 56, 130 68" class="emb-lambda" />
+    <path d="M130 68 C 118 94, 102 120, 88 142" class="emb-lambda" />
+    <path d="M130 68 C 134 70, 138 76, 141 84 C 149 104, 156 124, 160 142" class="emb-lambda" />
+    <text x="52" y="40" class="emb-hand-note">λx.x</text>
   </svg>`,
 
   // 打开的书（默认徽记）

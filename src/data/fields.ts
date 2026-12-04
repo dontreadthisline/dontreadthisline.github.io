@@ -72,8 +72,8 @@ export const fields: Field[] = [
   },
   {
     key: 'code',
-    name: '编程',
-    hand: 'code —',
+    name: '系统设计',
+    hand: 'systems —',
     motto: '小而能读完的东西。',
     now: '终端、RAG、图桥、数字雨：小东西们排着队。',
     emblem: 'graph',
@@ -135,6 +135,46 @@ export const fields: Field[] = [
         tagline: 'osr（Open Street Router）的 Python 重写：A* 路由、四 profile、稀疏桶网格空间索引，配 FastAPI 服务',
         href: 'https://dontreadthisline.github.io/py-osr/',
         date: '2026',
+      },
+    ],
+  },
+  {
+    key: 'llm',
+    name: 'LLM',
+    hand: 'llm —',
+    motto: '理解它，才配得上使唤它。',
+    now: '在攒：把用过的模型、工具与工作流写成一本手册。',
+    emblem: 'attn',
+    books: [
+      {
+        title: 'ai-project-genesis',
+        tagline: '实验驱动的 AI 课程：从概率基础到 Agentic RL（教材 + 实验代码 + Quarto 主题）',
+        date: '计划中',
+      },
+      {
+        title: '与模型协作的流水账',
+        tagline: 'Claude Code 的上下文编排、工具桥与验证闭环',
+        date: '计划中',
+      },
+    ],
+  },
+  {
+    key: 'fp',
+    name: '函数式',
+    hand: 'fp —',
+    motto: '先把状态赶出去，再谈正确性。',
+    now: '在挑第一块硬骨头：λ 演算还是 SICP。',
+    emblem: 'lambda',
+    books: [
+      {
+        title: 'λ 演算与组合子',
+        tagline: '从三条公理开始的计算模型',
+        date: '计划中',
+      },
+      {
+        title: 'SICP 重读',
+        tagline: '用函数式的眼光重看一遍抽象',
+        date: '计划中',
       },
     ],
   },

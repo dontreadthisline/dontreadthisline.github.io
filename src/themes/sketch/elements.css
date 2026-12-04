@@ -377,6 +377,12 @@
 .emb-lat, .emb-lon { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; fill: none; opacity: 0.75; }
 .emb-route { stroke: var(--accent-deep); stroke-width: 2; stroke-linecap: round; fill: none; }
 .emb-pin { fill: var(--accent-deep); }
+.emb-token { fill: var(--bg); stroke: var(--accent); stroke-width: 1.8; }
+.emb-token.q { fill: var(--panel); }
+.emb-token.hit { fill: rgba(58, 74, 168, 0.12); }
+.emb-link { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; fill: none; opacity: 0.6; }
+.emb-link.strong { stroke: var(--accent-deep); stroke-width: 2; opacity: 1; }
+.emb-lambda { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; fill: none; }
 
 /* ---------- 笔记流（首页 Flow） ---------- */
 

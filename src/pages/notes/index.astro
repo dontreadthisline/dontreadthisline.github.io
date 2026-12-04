@@ -1,5 +1,7 @@
 ---
+// 笔记列表页：按年归档。行样式在主题 elements.css（.journal 系列）。
 import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { getCollection } from 'astro:content';
 
@@ -21,8 +23,7 @@ const fmt = (d: Date) =>
 
 <Base title="笔记 — aha room">
   <section class="page">
-    <p class="kicker">notes —</p>
-    <h1>流水账</h1>
+    <PageHeader kicker="notes —">流水账</PageHeader>
     <p class="sub">
       学习是主线，弃坑也是 honest record。状态三种：写着呢、读完了、弃坑。
     </p>
@@ -30,7 +31,7 @@ const fmt = (d: Date) =>
     {years.map((y) => (
       <section class="year">
         <h2 class="ynum">{y}</h2>
-        <ul>
+        <ul class="journal">
           {byYear.get(y)!.map((n) => (
             <li>
               <time>{fmt(n.data.date)}</time>
@@ -51,12 +52,6 @@ const fmt = (d: Date) =>
     padding: 3.2rem 24px 0;
   }
 
-  h1 {
-    font-family: var(--serif);
-    font-size: 1.9rem;
-    margin: 0.3rem 0 0.6rem;
-  }
-
   .sub { color: var(--dim); margin-bottom: 2.6rem; }
 
   .year { margin-bottom: 2.2rem; }
@@ -66,29 +61,4 @@ const fmt = (d: Date) =>
     color: var(--accent);
     margin-bottom: 0.4rem;
   }
-
-  ul { list-style: none; }
-
-  li {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    padding: 0.66rem 2px;
-    border-bottom: 1px dashed var(--line);
-  }
-
-  time {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    color: var(--faint);
-    white-space: nowrap;
-  }
-
-  li a {
-    font-family: var(--serif);
-    font-size: 1.03rem;
-    color: var(--ink);
-    flex: 1;
-  }
-  li a:hover { color: var(--accent-deep); }
 </style>

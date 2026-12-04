@@ -1,0 +1,111 @@
+/* ------------------------------------------------------------------
+   sketch 主题 prose — 正文排版。
+   .prose：笔记正文（KaTeX + 代码，两套密度模板）
+   .prose-plain：介绍页等静态正文
+------------------------------------------------------------------- */
+
+/* ---------- 笔记正文 ---------- */
+
+.prose {
+  font-family: var(--serif);
+  font-size: 1.03rem;
+}
+
+/* math 型：推导优先，更疏朗，公式呼吸 */
+.layout-math .prose { line-height: 2.05; }
+.layout-math .prose .katex-display { margin: 1.9em 0; }
+
+/* code 型：讲解优先，紧凑，代码块更大 */
+.layout-code .prose { line-height: 1.78; font-size: 1rem; }
+.layout-code .prose pre { font-size: 14px; margin: 1.2em 0; }
+.layout-code .prose code { font-size: 0.9em; }
+
+.prose p { margin: 1.1em 0; }
+.prose h2 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  margin: 2.2em 0 0.8em;
+  padding-bottom: 0.45em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8' viewBox='0 0 120 8'%3E%3Cpath d='M2 5 C 20 1, 40 8, 60 4 S 100 2, 118 5' fill='none' stroke='%233a4aa8' stroke-width='1.8' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 8px;
+}
+.prose h3 {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  margin: 1.8em 0 0.6em;
+}
+.prose ul, .prose ol { padding-left: 1.6em; margin: 1.1em 0; }
+.prose li { margin: 0.35em 0; }
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: 0.2em 1.2em;
+  border-left: 3px solid var(--line-strong);
+  color: var(--ink-mute);
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--panel);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+.prose pre {
+  margin: 1.4em 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.7;
+  background: var(--panel);
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: 1em;
+}
+.prose .katex-display {
+  margin: 1.4em 0;
+  overflow-x: auto;
+  padding: 0.3em 0;
+}
+.prose img { border-radius: 6px; }
+.prose table {
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  width: 100%;
+  font-size: 0.92em;
+}
+.prose th {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.86em;
+  color: var(--dim);
+  text-align: left;
+  padding: 0.5em 0.8em 0.5em 0.4em;
+  border-bottom: 1.6px solid var(--line-strong);
+}
+.prose td {
+  font-family: var(--serif);
+  padding: 0.55em 0.8em 0.55em 0.4em;
+  border-bottom: 1px dashed var(--line);
+  vertical-align: top;
+}
+.prose td code { font-size: 0.88em; }
+.prose hr {
+  border: none;
+  border-top: 1px dashed var(--line-strong);
+  margin: 2.4em 0;
+}
+
+/* ---------- 静态正文（介绍页） ---------- */
+
+.prose-plain p {
+  font-family: var(--serif);
+  margin: 0.95em 0;
+  color: var(--ink-body);
+}
+
+.prose-plain strong { color: var(--accent-ink); }

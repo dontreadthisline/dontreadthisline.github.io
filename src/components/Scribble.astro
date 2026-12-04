@@ -1,0 +1,14 @@
+---
+// Scribble: 主题装饰笔画（波浪 / 手绘箭头 / 架板 / 外链角标）。
+// 形状来自主题 icons.ts 的 scribbles；颜色由主题 elements.css 的 .arr 等类决定。
+// 用法: <Scribble kind="arr26" />（原样输出 svg，不添包装元素）
+import { scribbles } from '../themes/sketch';
+
+interface Props {
+  kind: string;
+}
+const { kind } = Astro.props;
+const svg = (scribbles as Record<string, string>)[kind] ?? '';
+---
+
+<Fragment set:html={svg} />

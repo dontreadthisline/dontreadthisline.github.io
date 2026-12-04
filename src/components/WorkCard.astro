@@ -1,0 +1,53 @@
+---
+// WorkCard: 作品卡。两处历史变体像素保真：
+//   variant="index" 首页陈列柜（标题内嵌箭头，无日期）
+//   variant="page"  作品页陈列柜（行式标题，带日期）
+// 视觉在主题 elements.css（.wcard / .wtitle / .wrow / .mini 等）。
+import StatusBadge from './StatusBadge.astro';
+import Scribble from './Scribble.astro';
+import { miniGraph } from '../themes/sketch';
+import type { Work } from '../data/works';
+
+interface Props {
+  work: Work;
+  variant?: 'index' | 'page';
+}
+const { work, variant = 'page' } = Astro.props;
+---
+
+<a href={work.href} class={`card wcard wcard--${variant}`}>
+  <Fragment set:html={miniGraph} />
+  {variant === 'index' ? (
+    <div>
+      <div class="wtitle">
+        {work.title}
+        <Scribble kind="arr26" />
+      </div>
+      <p class="tagline">{work.tagline}</p>
+      <div class="meta-row">
+        <span>{work.lang}</span>
+        <span class="sep">/</span>
+        <span>{work.lines}</span>
+        <span class="sep">/</span>
+        <StatusBadge status={work.status} />
+      </div>
+    </div>
+  ) : (
+    <div>
+      <div class="wrow">
+        <span class="wt">{work.title}</span>
+        <Scribble kind="arr30" />
+      </div>
+      <p class="wg">{work.tagline}</p>
+      <div class="meta-row">
+        <span>{work.lang}</span>
+        <span class="sep">/</span>
+        <span>{work.lines}</span>
+        <span class="sep">/</span>
+        <span>{work.date}</span>
+        <span class="sep">/</span>
+        <StatusBadge status={work.status} />
+      </div>
+    </div>
+  )}
+</a>

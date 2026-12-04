@@ -1,0 +1,38 @@
+---
+// EntryCard: 领域书架条目卡。
+//   有 href → ready（外链卡：箭头 + meta + 外链角标）
+//   无 href → soon（在攒卡：虚线边框 + 在攒徽章）
+// 视觉在主题 elements.css（.entry / .erow / .et 等）。
+import StatusBadge from './StatusBadge.astro';
+import Scribble from './Scribble.astro';
+import type { FieldBook } from '../data/fields';
+
+interface Props {
+  book: FieldBook;
+}
+const { book } = Astro.props;
+---
+
+{book.href ? (
+  <a href={book.href} class="entry ready">
+    <span class="erow">
+      <span class="et">{book.title}</span>
+      <Scribble kind="arr28" />
+    </span>
+    <p class="eg">{book.tagline}</p>
+    <div class="meta-row">
+      <StatusBadge status="读完了" />
+      <span class="sep">/</span>
+      <span>{book.date}</span>
+      <Scribble kind="ext" />
+    </div>
+  </a>
+) : (
+  <div class="entry soon">
+    <span class="erow">
+      <span class="et">{book.title}</span>
+      <StatusBadge status="在攒" />
+    </span>
+    <p class="eg">{book.tagline}</p>
+  </div>
+)}

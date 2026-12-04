@@ -1,0 +1,422 @@
+/* ------------------------------------------------------------------
+   sketch 主题 elements — 全局语义元素类。
+   换主题时整文件重写：类名（语义契约）不变，长相全变。
+   组件/页面 scoped 只留布局，视觉在这里。
+------------------------------------------------------------------- */
+
+/* ---------- 导航 ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--nav-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav .bar {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 10px 28px;
+  display: flex;
+  align-items: center;
+}
+
+.nav .brand {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.nav .brand .name {
+  font: 600 26px/1 var(--hand);
+  letter-spacing: 0.5px;
+  color: var(--ink);
+}
+
+.nav .brand .name b { color: var(--accent); font-weight: 600; }
+
+.nav .brand svg { margin-top: -2px; color: var(--accent); }
+
+.nav .links {
+  margin-left: auto;
+  display: flex;
+  gap: 22px;
+  font-size: 13.5px;
+}
+
+.nav .links a {
+  color: var(--dim);
+  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nav .links a .icon {
+  display: inline-flex;
+  transition: transform 0.15s;
+}
+
+.nav .links a:hover { color: var(--accent); }
+.nav .links a:hover .icon { transform: rotate(-7deg) scale(1.12); }
+
+.nav .links a.active {
+  color: var(--accent-deep);
+  border-bottom-color: var(--line-strong);
+}
+
+/* ---------- 状态徽章 ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+
+.badge.wip    { color: var(--st-wip); }
+.badge.wip::before    { background: var(--st-wip); border-color: var(--st-wip); }
+.badge.done   { color: var(--st-done); }
+.badge.done::before   { background: var(--st-done); border-color: var(--st-done); }
+.badge.dead   { color: var(--st-dead); }
+.badge.dead::before   { border-color: var(--st-dead); }
+.badge.soon   { color: var(--dim); }
+.badge.soon::before   { border-style: dashed; }
+
+/* ---------- 手绘下划线 ---------- */
+
+.uline {
+  position: relative;
+  white-space: nowrap;
+}
+
+.uline svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.18em;
+  width: 100%;
+  height: 0.32em;
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+/* ---------- 便签（marginalia） ---------- */
+
+.note-paper {
+  background: var(--wash);
+  border: 1.6px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  padding: 18px 26px 16px;
+  margin: 2.2rem 0 0;
+}
+
+.note-paper .tape {
+  position: absolute;
+  display: block;
+}
+
+.note-paper .head {
+  font: 600 22px/1 var(--hand);
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.note-paper p {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  color: var(--ink-paper);
+  line-height: 1.9;
+}
+
+/* ---------- 卡片 ---------- */
+
+.card {
+  display: block;
+  background: var(--bg);
+  border: 1.6px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 22px 26px;
+  position: relative;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+  color: inherit;
+}
+
+/* ---------- 手绘小箭头 ---------- */
+
+.arr {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--accent);
+}
+
+/* ---------- aha room：顿悟便签（手写体） ---------- */
+
+.aha {
+  position: relative;
+  margin: 2rem 0;
+  padding: 15px 24px 13px 76px;
+  background: var(--wash);
+  border: 1.6px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  font-family: var(--serif);
+  color: var(--ink-soft);
+}
+
+.aha::before {
+  content: 'aha —';
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  font: 600 27px/1 var(--hand);
+  color: var(--accent);
+  transform: rotate(-2deg);
+}
+
+/* ---------- stuck：卡点标注 ---------- */
+
+.stuck {
+  position: relative;
+  margin: 1.8rem 0;
+  padding: 13px 22px 11px 92px;
+  background: var(--stuck-bg);
+  border: 1.6px solid var(--alert-line);
+  border-radius: var(--radius-card);
+  font-family: var(--serif);
+  color: var(--stuck-ink);
+}
+
+.stuck::before {
+  content: '卡住了 —';
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  font: 600 25px/1 var(--hand);
+  color: var(--alert);
+  transform: rotate(-1.5deg);
+}
+
+/* ---------- 页头（kicker + h1） ---------- */
+
+.kicker {
+  font: 600 22px/1 var(--hand);
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.page-h1 {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+/* ---------- 区块标题（sec-h） ---------- */
+
+.sec-h {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1.6px solid var(--line);
+  padding-bottom: 0.5rem;
+  margin: 2.6rem 0 1.2rem;
+}
+
+.sec-h--tight {
+  font-size: 1.1rem;
+  margin: 2rem 0 1rem;
+}
+
+.hand-t { font: 600 22px/1 var(--hand); color: var(--accent); margin-right: 2px; }
+
+.more { margin-left: auto; font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--dim); }
+.more:hover { color: var(--accent); }
+
+/* ---------- meta 行 ---------- */
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+.meta-row .sep { color: var(--faint); }
+
+/* ---------- 领域入口卡（FieldCard，首页） ---------- */
+
+.field-card { padding: 18px 22px 16px; display: flex; flex-direction: column; }
+.frow { display: flex; gap: 14px; align-items: flex-start; }
+.frow > div:first-child { flex: 1; }
+.femb { width: 74px; flex: none; margin-top: 2px; }
+.fhead { display: flex; align-items: baseline; gap: 10px; }
+.fname { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; }
+.field-card:hover .fname { color: var(--accent-deep); }
+.hand-s { font: 600 19px/1 var(--hand); color: var(--dim); }
+.fmotto { font-family: var(--serif); font-size: 13.5px; color: var(--dim); margin: 0.3rem 0 0.9rem; }
+.fstat { font-size: 12px; color: var(--faint); }
+.mono { font-family: var(--mono); font-size: 11.5px; }
+
+.flatest {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-top: 1px dashed var(--line);
+}
+.fl-label { font: 500 17px/1 var(--hand); color: var(--faint); }
+.fl-title { font-family: var(--serif); font-size: 0.98rem; color: var(--ink); flex: 1; }
+.field-card:hover .fl-title { color: var(--accent-deep); }
+
+.board { color: var(--accent); opacity: 0.5; width: 100%; height: 10px; display: block; margin-top: 14px; }
+
+/* ---------- 作品卡（WorkCard） ---------- */
+/* 两处历史变体：首页（index）与作品页（page），像素保真分开定义 */
+
+.wcard { display: flex; gap: 18px; align-items: flex-start; }
+.wcard--index { margin-bottom: 1rem; }
+
+.mini { width: 48px; flex: none; margin-top: 4px; }
+.mini .n { fill: var(--bg); stroke: var(--accent); stroke-width: 1.8; }
+.mini .n.acc { fill: var(--accent); }
+.mini .e { stroke: var(--line-strong); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+
+.wtitle { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.wcard:hover .wtitle { color: var(--accent-deep); }
+.tagline { font-size: 14px; color: var(--dim); margin: 0.35rem 0 0.7rem; }
+
+.wrow { display: flex; align-items: center; gap: 12px; }
+.wt { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
+.wcard:hover .wt { color: var(--accent-deep); }
+.wg { color: var(--dim); font-size: 14.5px; margin: 0.35rem 0 0.8rem; }
+
+/* ---------- 书架条目卡（EntryCard，领域页） ---------- */
+
+.entry { border: 1.6px solid var(--line); border-radius: var(--radius-card); padding: 18px 24px 18px 28px; position: relative; }
+.entry::before { content: ''; position: absolute; left: 10px; top: 22px; bottom: 22px; width: 4px; border-radius: 3px; }
+.entry.ready::before { background: var(--accent); opacity: 0.75; }
+.entry.soon::before { border: 1.5px dashed var(--line-strong); }
+.entry.ready { background: var(--bg); }
+.entry.ready:hover { border-color: var(--line-strong); }
+.entry.ready:hover .et { color: var(--accent-deep); }
+.entry.soon { border-style: dashed; background: transparent; }
+
+.erow { display: flex; align-items: center; gap: 10px; }
+.et { font-family: var(--serif); font-size: 1.22rem; font-weight: 700; color: var(--ink); flex: 1; }
+.entry.soon .et { color: var(--ink-mute); font-weight: 600; }
+.eg { font-size: 14px; color: var(--dim); margin: 0.35rem 0 0.6rem; }
+
+.meta-row .ext { color: var(--dim); }
+.entry.ready:hover .ext { color: var(--accent); }
+
+/* ---------- now 便签（领域页） ---------- */
+
+.now-note {
+  margin: 1.6rem 0 2.2rem;
+  background: var(--wash);
+  border: 1.6px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  padding: 12px 22px;
+  font-family: var(--serif);
+  color: var(--ink-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.now-note .hand-h { font: 600 24px/1 var(--hand); color: var(--accent); flex: none; }
+
+/* ---------- aha room（首页顿悟摘录） ---------- */
+
+.hand-m { font: 600 26px/1 var(--hand); color: var(--accent); }
+.fine { font-size: 12.5px; color: var(--faint); }
+.quote { background: var(--wash); border: 1.6px solid var(--line-strong); border-radius: var(--radius-card); padding: 18px 26px; }
+.quote p { font-family: var(--serif); color: var(--ink-soft); }
+.from { display: block; text-align: right; font: 500 18px/1 var(--hand); color: var(--dim); margin-top: 8px; }
+
+/* ---------- 领域徽记上色（emblems.ts 的 SVG 类） ---------- */
+
+.emblem-svg { width: 100%; height: auto; display: block; }
+.emb-bar { fill: rgba(58, 74, 168, 0.10); stroke: var(--accent); stroke-width: 1.6; opacity: 0.8; }
+.emb-axis { stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; opacity: 0.8; }
+.emb-curve { stroke: var(--accent-deep); stroke-width: 2.2; stroke-linecap: round; }
+.emb-nabla { stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; fill: rgba(58, 74, 168, 0.08); }
+.emb-flux { stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; fill: none; opacity: 0.75; }
+.emb-node { fill: var(--bg); stroke: var(--accent); stroke-width: 1.8; }
+.emb-node.acc { fill: var(--panel); }
+.emb-node.out { stroke-width: 2.4; }
+.emb-edge { stroke: #5a6b7d; stroke-width: 1.7; stroke-linecap: round; fill: none; }
+.emb-ring { stroke: var(--accent-deep); stroke-width: 1.7; stroke-linecap: round; fill: none; opacity: 0.8; }
+.emb-hand-note { font: 600 18px var(--hand); fill: var(--dim); }
+.emb-book { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: rgba(58, 74, 168, 0.05); }
+.emb-lines { stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; opacity: 0.6; }
+.emb-globe { stroke: var(--accent); stroke-width: 2.2; fill: rgba(58, 74, 168, 0.05); }
+.emb-lat, .emb-lon { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; fill: none; opacity: 0.75; }
+.emb-route { stroke: var(--accent-deep); stroke-width: 2; stroke-linecap: round; fill: none; }
+.emb-pin { fill: var(--accent-deep); }
+
+/* ---------- 笔记流（首页 Flow） ---------- */
+
+.notelist { list-style: none; }
+.notelist li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 0.72rem 2px; border-bottom: 1px dashed var(--line); }
+.ntitle { font-family: var(--serif); font-size: 1.02rem; color: var(--ink); flex: 1; }
+.ntitle:hover { color: var(--accent-deep); }
+.nmeta { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--faint); white-space: nowrap; }
+
+/* ---------- 笔记归档行（列表页，容器加 .journal） ---------- */
+
+.journal { list-style: none; }
+.journal li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 0.66rem 2px;
+  border-bottom: 1px dashed var(--line);
+}
+.journal time {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.journal a {
+  font-family: var(--serif);
+  font-size: 1.03rem;
+  color: var(--ink);
+  flex: 1;
+}
+.journal a:hover { color: var(--accent-deep); }
+
+/* ---------- 首页签名波浪线 ---------- */
+
+.sig-wave { color: var(--accent); align-self: center; }
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 640px) {
+  .nav .bar { padding: 10px 18px; }
+  .nav .links { gap: 14px; }
+}

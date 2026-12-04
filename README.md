@@ -6,24 +6,30 @@
 
 ```
 src/
-├── styles/
-│   ├── tokens.css        # 全站唯一色板与字体（想换气质只改这里）
-│   └── hand.css          # 手绘元素：下划线、便签、状态徽章
+├── themes/
+│   └── sketch/            # 当前主题（手绘墨蓝风）五件套：
+│       ├── tokens.css     #   色板/字体/圆角（想换气质先改这里）
+│       ├── elements.css   #   全局元素：导航/徽章/便签/卡片/各组件视觉
+│       ├── prose.css      #   正文排版（.prose / .prose-plain）
+│       ├── emblems.ts     #   领域徽记 SVG 资产
+│       └── icons.ts       #   导航图标/装饰笔画/徽图 SVG 资产
 ├── layouts/
-│   ├── base.astro        # 导航 / 页脚 / 字体
-│   └── note.astro        # 笔记正文排版（衬线 + KaTeX + 代码高亮）
-├── components/           # StatusBadge / Underline，只放真复用的
-├── data/
-│   └── works.ts          # 作品索引元信息
+│   ├── base.astro        # 导航 / 页脚 / 字体 / 主题三件套引入（换主题改这三行）
+│   └── note.astro        # 笔记正文骨架（排版在主题 prose.css）
+├── components/           # 语义组件：只管结构布局，视觉在主题
+├── data/                 # works / fields / ahas / nav（内容扩展改这里）
 ├── pages/
 │   ├── index.astro       # 首页：最新作品 + 最近笔记
 │   ├── about.astro       # 自介 + now 页
+│   ├── [field].astro     # 领域落地页（数据驱动自动生成）
 │   ├── works/            # 作品索引（卡片可外链，如 tinyautograd 的项目页）
 │   │   └── <slug>/       # 需要站内作品页时，每个作品手写一个目录
 │   └── notes/            # 笔记索引 + [slug] 详情
 └── content/
     └── notes/            # 笔记 Markdown
 ```
+
+主题与内容的分层详见 `docs/architecture.md`（页面-模块分解 + 主题契约 + 施工记录）。
 
 ## 两类内容，别混
 

@@ -1,0 +1,23 @@
+---
+// PageHeader: 页头（kicker 手写小标 + h1）。
+// 样式在主题 elements.css（.kicker / .page-h1）；
+// roomy：宽下边距变体（about 等正文离页头更远的页面）。
+// 页面无法用 scoped 覆盖本组件输出（Astro scoped 不跨组件），
+// 页面级差异一律通过 props 变体表达。
+// 用法: <PageHeader kicker="cabinet —">陈列柜</PageHeader>
+//       <PageHeader kicker="about —" roomy>关于…</PageHeader>
+interface Props {
+  kicker: string;
+  roomy?: boolean;
+}
+const { kicker, roomy } = Astro.props;
+---
+
+<header class:list={['page-head', { 'page-head--roomy': roomy }]}>
+  <p class="kicker">{kicker}</p>
+  <h1 class="page-h1"><slot /></h1>
+</header>
+
+<style>
+  .page-head--roomy .page-h1 { margin-bottom: 1rem; }
+</style>

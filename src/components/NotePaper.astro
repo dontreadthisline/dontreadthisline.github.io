@@ -1,0 +1,14 @@
+---
+// NotePaper: 手写便签（marginalia「回头看」等）。
+// 视觉在主题 elements.css（.note-paper）。
+interface Props {
+  head?: string;
+  text: string;
+}
+const { head = '回头看', text } = Astro.props;
+---
+
+<aside class="note-paper">
+  <p class="head">{head}</p>
+  <p>{text}</p>
+</aside>

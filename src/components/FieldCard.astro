@@ -1,0 +1,38 @@
+---
+// FieldCard: 领域入口卡（首页）。徽记 + 统计 + 最新条目。
+// 视觉在主题 elements.css（.field-card / .frow / .flatest 等）。
+import Emblem from './Emblem.astro';
+import Scribble from './Scribble.astro';
+import type { Field } from '../data/fields';
+
+interface Props {
+  field: Field;
+}
+const { field } = Astro.props;
+const done = field.books.filter((b) => b.href).length;
+---
+
+<a href={`/${field.key}/`} class="card field-card">
+  <div class="frow">
+    <div>
+      <div class="fhead">
+        <span class="fname">{field.name}</span>
+        <span class="hand-s">{field.hand}</span>
+      </div>
+      <p class="fmotto">{field.motto}</p>
+    </div>
+    <div class="femb"><Emblem emblem={field.emblem} /></div>
+  </div>
+  <div class="fstat">
+    {done > 0 ? (
+      <span class="mono">{done} 本成书 · 共 {field.books.length} 项</span>
+    ) : (
+      <span class="mono">还没成书 · {field.books.length} 项在攒</span>
+    )}
+  </div>
+  <div class="flatest">
+    <span class="fl-label">最新</span>
+    <span class="fl-title">{field.books[0].title}</span>
+    <Scribble kind="arr24" />
+  </div>
+</a>

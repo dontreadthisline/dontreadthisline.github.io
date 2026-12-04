@@ -1,14 +1,16 @@
 ---
+// 关于页：自介 + 手绘雪山 + now + 找到我。
+// 正文排版用主题 .prose-plain；雪山是内容插画（形状留此页，颜色走 token）。
 import Base from '../layouts/Base.astro';
 import Underline from '../components/Underline.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
 
 <Base title="关于 — aha room">
   <section class="page">
-    <p class="kicker">about —</p>
-    <h1>关于这块<Underline>工作台</Underline></h1>
+    <PageHeader kicker="about —" roomy>关于这块<Underline>工作台</Underline></PageHeader>
 
-    <div class="prose">
+    <div class="prose-plain">
       <p>
         程序员。这个时代的程序员。
       </p>
@@ -51,14 +53,14 @@ import Underline from '../components/Underline.astro';
     </figure>
 
     <h2 class="hand-head">now</h2>
-    <ul class="now">
+    <ul class="now-list">
       <li><b>在写</b>tinyautograd 的设计之书，一章一章补</li>
       <li><b>在攒</b>矩阵微分 —— 笔记攒够一章就独立成书</li>
       <li><b>在搭</b>这个博客，也算一件作品</li>
     </ul>
 
     <h2 class="hand-head">找到我</h2>
-    <ul class="now">
+    <ul class="now-list">
       <li><b>GitHub</b><a href="https://github.com/dontreadthisline" rel="me">@dontreadthisline</a></li>
       <li><b>邮件</b><a href="mailto:you@example.com">you@example.com</a></li>
     </ul>
@@ -74,21 +76,7 @@ import Underline from '../components/Underline.astro';
     padding: 3.2rem 24px 3.4rem;
   }
 
-  h1 {
-    font-family: var(--serif);
-    font-size: 1.9rem;
-    margin: 0.3rem 0 1rem;
-  }
-
-  .prose p {
-    font-family: var(--serif);
-    margin: 0.95em 0;
-    color: #333d4a;
-  }
-
-  .prose strong { color: var(--accent-ink); }
-
-  /* 手绘雪山 */
+  /* 手绘雪山（内容插画：形状留页面，颜色走主题 token） */
   .peak {
     margin: 2.2rem 0 0.6rem;
     padding: 18px 12px 8px;
@@ -97,9 +85,9 @@ import Underline from '../components/Underline.astro';
   .peak svg { max-width: 320px; width: 100%; height: auto; }
   .peak .m { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .peak .far { opacity: 0.35; stroke-width: 1.8; }
-  .peak .snow { fill: rgba(58, 74, 168, 0.12); stroke: var(--accent); stroke-width: 1.5; }
+  .peak .snow { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 1.5; }
   .peak .pole { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
-  .peak .flag { fill: rgba(58, 74, 168, 0.25); stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+  .peak .flag { fill: var(--accent-mist); stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
   .peak .hand-note { font: 600 21px var(--hand); fill: var(--dim); }
   .peak figcaption { font-family: var(--serif); font-size: 13px; color: var(--faint); padding-top: 6px; }
 
@@ -109,20 +97,20 @@ import Underline from '../components/Underline.astro';
     margin: 2.4rem 0 0.6rem;
   }
 
-  .now {
+  .now-list {
     list-style: none;
     font-family: var(--serif);
   }
 
-  .now li {
+  .now-list li {
     display: flex;
     gap: 16px;
     padding: 0.5rem 2px;
     border-bottom: 1px dashed var(--line);
-    color: #414c59;
+    color: var(--ink-soft);
   }
 
-  .now b {
+  .now-list b {
     font-family: var(--sans);
     font-weight: 500;
     font-size: 13px;

@@ -1,0 +1,19 @@
+---
+// SectionHeader: 区块标题（手写英文小标 + 中文标题 + 可选 more 链接）。
+// 样式在主题 elements.css（.sec-h / .hand-t / .more）；
+// 紧凑版（领域页书架）传 tight。
+// 用法: <SectionHeader hand="cabinet" title="陈列柜 · 作品集" href="/works/" link="全部 →" />
+interface Props {
+  title: string;
+  href?: string;
+  link?: string;
+  tight?: boolean;
+  hand?: string;
+}
+const { hand, title, href, link, tight } = Astro.props;
+---
+
+<h2 class={tight ? 'sec-h sec-h--tight' : 'sec-h'}>
+  {hand && <span class="hand-t">{hand}</span>}{title}
+  {href && link && <a href={href} class="more">{link}</a>}
+</h2>

@@ -14,7 +14,7 @@ export interface Field {
   motto: string;      // 领域一句话
   now: string;        // 现在在学什么（落地页手写便签）
   books: FieldBook[];
-  emblem?: 'riemann' | 'nabla' | 'graph';   // 落地页徽记；不配则回退为手绘书
+  emblem?: 'riemann' | 'nabla' | 'graph' | 'globe';   // 落地页徽记；不配则回退为手绘书
 }
 
 export const fields: Field[] = [
@@ -26,6 +26,12 @@ export const fields: Field[] = [
     now: '在攒：矩阵微分的笔记快能成章。',
     emblem: 'riemann',
     books: [
+      {
+        title: '从复数到傅里叶变换',
+        tagline: '为物理与信号重建频率的语言：复数、旋转与频谱——一本 Quarto 书',
+        href: 'https://dontreadthisline.github.io/complex_to_fft/',
+        date: '2026',
+      },
       {
         title: '微积分的物理地图',
         tagline: '为经典力学与电动力学重学微积分：两个母动作、一座桥、坐标无关性 —— 只重建翻译能力，不训练计算肌肉',
@@ -69,13 +75,65 @@ export const fields: Field[] = [
     name: '编程',
     hand: 'code —',
     motto: '小而能读完的东西。',
-    now: '下一本还没定，候选在笔记里。',
+    now: '终端、RAG、图桥、数字雨：小东西们排着队。',
     emblem: 'graph',
     books: [
+      {
+        title: 'mini-term',
+        tagline: 'Python + SDL2 的最小终端模拟器：PTY、ANSI 解析、虚拟屏、渲染，约一千一百行，配双语设计之书',
+        href: 'https://dontreadthisline.github.io/mini-term/',
+        date: '2026',
+      },
       {
         title: 'tinyautograd',
         tagline: 'MLX 之上约六百行的自动微分框架，配一本设计之书',
         href: 'https://dontreadthisline.github.io/tinyautograd/',
+        date: '2026',
+      },
+      {
+        title: 'vibe-neo-matrix',
+        tagline: 'Matrix 数字雨 TUI：Rust + ratatui，还接了 Claude Code 会话',
+        href: 'https://dontreadthisline.github.io/vibe-neo-matrix/',
+        date: '2026',
+      },
+      {
+        title: 'easy-img-claude',
+        tagline: '给看不见图的 LLM 架桥：Claude Code 里的图转文工具',
+        href: 'https://dontreadthisline.github.io/easy-img-claude/',
+        date: '2026',
+      },
+      {
+        title: 'vibe-vanilla-rag',
+        tagline: '不靠框架的极简 RAG：向量 + BM25 + 实体图三路召回，加权融合后重排',
+        href: 'https://dontreadthisline.github.io/vibe-vanilla-rag/',
+        date: '2026',
+      },
+    ],
+  },
+  {
+    key: 'map',
+    name: '地图',
+    hand: 'maps —',
+    motto: '把球面摊平、编号，再在格子上找路。',
+    now: '格网讲义成书了，路网的路由引擎也跑起来了。',
+    emblem: 'globe',
+    books: [
+      {
+        title: '铺满地球',
+        tagline: '瓦片、Geohash 与 H3：把球面铺成格子的三种办法——格网原理讲义',
+        href: 'https://dontreadthisline.github.io/grid-lectures/',
+        date: '2026',
+      },
+      {
+        title: 'event-platform',
+        tagline: '交通事件上报与众验系统：PostgreSQL + PostGIS + H3 + React + MapLibre',
+        href: 'https://dontreadthisline.github.io/event-platform/',
+        date: '2026',
+      },
+      {
+        title: 'py-osr',
+        tagline: 'osr（Open Street Router）的 Python 重写：A* 路由、四 profile、稀疏桶网格空间索引，配 FastAPI 服务',
+        href: 'https://dontreadthisline.github.io/py-osr/',
         date: '2026',
       },
     ],

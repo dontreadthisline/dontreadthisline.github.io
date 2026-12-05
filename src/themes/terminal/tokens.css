@@ -1,0 +1,128 @@
+/* ------------------------------------------------------------------
+   terminal 主题 tokens — 长期开着的终端会话（gruvbox 质感版）。
+   中心隐喻：ssh 到一台老机器上的 tmux 会话，单色 CRT。
+   配色：gruvbox 家族 —— 暖米黄正文 + 橄榄黄绿主色 + ANSI 彩色阶
+   （red/orange/yellow/aqua/blue/purple），协调感来自暖色终端色系。
+   质感三件套：背景光斑（毛玻璃的前提）+ 文字辉光 + 半透明面板。
+------------------------------------------------------------------- */
+
+:root {
+  /* 荧幕与面板（三级面板色，同族微差） */
+  --paper: #0d0e0f;        /* 荧幕底 */
+  --bg: #131415;           /* 面板（card 级） */
+  --panel: #1a1c1e;        /* 内联码 / 深面板（muted 级） */
+  --wash: rgba(26, 28, 30, 0.72);  /* 批注底（毛玻璃） */
+  --edge: #252729;         /* 面板边框基色 */
+
+  /* 暖米黄字阶（gruvbox 正文是奶油色，不是冷灰） */
+  --ink: #d4be98;
+  --dim: #928374;
+  --faint: #6b6355;
+
+  /* 柔和米黄阶（批注 / 引言 / 次级正文） */
+  --ink-soft: #c5b196;
+  --ink-paper: #bdae89;
+  --ink-mute: #a89880;
+  --ink-body: #cbb996;
+
+  /* 橄榄黄绿：链接与交互 */
+  --accent: #b8c572;
+  --accent-deep: #d0dc8e;
+  --accent-ink: #e2eab0;
+
+  /* ANSI 彩色阶（gruvbox 柔和版） */
+  --term-red: #ef7d6e;
+  --term-orange: #f09658;
+  --term-yellow: #e0b05e;
+  --term-aqua: #8fc493;
+  --term-blue: #88bfb3;
+  --term-purple: #d3869b;
+
+  /* 线（终端色低透明） */
+  --line: rgba(184, 197, 114, 0.15);
+  --line-strong: rgba(184, 197, 114, 0.36);
+
+  /* 卡点信号（错误红） */
+  --alert: #ef7d6e;
+  --alert-line: rgba(239, 125, 110, 0.35);
+  --stuck-bg: rgba(239, 125, 110, 0.07);
+  --stuck-ink: #dcb8ac;
+
+  /* 次强调（原琥珀位）：ANSI orange */
+  --amber: #f09658;
+
+  /* 状态色：写着呢(yellow running) / 读完了(aqua ok) / 弃坑(dim) */
+  --st-wip: #e0b05e;
+  --st-done: #8fc493;
+  --st-dead: #7d7566;
+
+  /* 主色透明色阶 */
+  --accent-tint: rgba(184, 197, 114, 0.07);
+  --accent-mist: rgba(184, 197, 114, 0.18);
+
+  /* 文字辉光（terminal-glow） */
+  --glow: 0 0 8px rgba(184, 197, 114, 0.3);
+  --glow-strong: 0 0 12px rgba(184, 197, 114, 0.45);
+
+  /* 导航（毛玻璃） */
+  --nav-bg: rgba(13, 14, 15, 0.75);
+
+  /* 字体：物种要求——全站等宽。中文回退黑体，即 ssh 中文机器的混排观感 */
+  --serif: ui-monospace, 'SF Mono', Menlo, Consolas, 'PingFang SC', 'Noto Sans SC', monospace;
+  --sans: ui-monospace, 'SF Mono', Menlo, Consolas, 'PingFang SC', 'Noto Sans SC', monospace;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'PingFang SC', 'Noto Sans SC', monospace;
+  --hand: ui-monospace, 'SF Mono', Menlo, Consolas, 'PingFang SC', 'Noto Sans SC', monospace;
+
+  /* 版式 */
+  --max: 760px;
+  --wide: 1020px;
+
+  /* 风格常数：毛玻璃窗口微圆角 */
+  --radius-card: 6px;
+  --radius-note: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--paper);
+  /* 背景光斑：毛玻璃的前提 —— 面板 blur 时有东西可透 */
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 8%, rgba(184, 197, 114, 0.08), transparent),
+    radial-gradient(ellipse 50% 35% at 85% 22%, rgba(240, 150, 88, 0.055), transparent),
+    radial-gradient(ellipse 55% 40% at 45% 95%, rgba(239, 125, 110, 0.045), transparent);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* CRT：扫描线（fixed 覆盖层，不拦截交互） */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.11) 0 1px, transparent 1px 3px);
+  z-index: 61;
+}
+
+a { color: var(--accent); text-decoration: none; text-shadow: var(--glow); }
+a:hover { color: var(--accent-deep); text-shadow: var(--glow-strong); }
+
+/* 荧光选中 */
+::selection { background: rgba(169, 182, 101, 0.35); color: #ddc7a1; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 窄滚动条 */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: #3a3d40; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #4a4e52; }
+
+img, svg { max-width: 100%; }

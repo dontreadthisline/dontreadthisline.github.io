@@ -9,7 +9,8 @@ export default defineConfig({
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
     shikiConfig: {
-      themes: { light: 'github-light' },
+      // 双主题：浅色主题用 light 字面值，深色主题用 --shiki-dark 变量覆盖
+      themes: { light: 'github-light', dark: 'github-dark' },
     },
   },
 });

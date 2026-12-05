@@ -1,0 +1,103 @@
+/* ------------------------------------------------------------------
+   journal 主题 tokens — 个人学报风。
+   主题契约：变量名是中性语义，任何主题都必须提供同名变量；
+   页面/组件样式只准引用 var()，不准出现字面色值。
+   与 sketch 的差异：暖白纸 + 暖墨黑 + 学术深红；直角实线；
+   --hand 不再是手写体，而是斜体衬线（页边旁注语汇）。
+------------------------------------------------------------------- */
+
+:root {
+  /* 学术深红（期刊链接色） */
+  --accent: #8c2f24;
+  --accent-deep: #6f241b;
+  --accent-ink: #521b14;
+
+  /* 纸与面板：暖白纸 + 纯白卡 + 暖灰面板 */
+  --paper: #faf9f5;
+  --bg: #ffffff;
+  --panel: #f1efe7;
+  --wash: #f4efe3;         /* 批注 / 引文底（aha / 回头看） */
+
+  /* 暖墨阶 */
+  --ink: #1d1a16;
+  --dim: #6d675c;
+  --faint: #a39c8d;
+
+  /* 柔和墨阶（批注 / 引言 / 次级正文） */
+  --ink-soft: #4a443a;     /* aha 批注 / now 批注 / 引言 */
+  --ink-paper: #4a443a;    /* marginalia 批注正文 */
+  --ink-mute: #57503f;     /* blockquote / 在攒条目标题 */
+  --ink-body: #34302a;     /* about 正文段落 */
+
+  /* 线：直角实线，期刊制版感 */
+  --line: rgba(29, 26, 22, 0.15);
+  --line-strong: rgba(29, 26, 22, 0.34);
+
+  /* 卡点信号色（stuck 专用暖赭，家族里唯一的异色，只表达"问题"） */
+  --alert: #a05a1f;
+  --alert-line: rgba(160, 90, 31, 0.4);
+  --stuck-bg: #f8f2e8;
+  --stuck-ink: #4a4235;
+
+  /* 状态色：写着呢 / 读完了 / 弃坑 */
+  --st-wip: #8c2f24;
+  --st-done: #2e6e4e;
+  --st-dead: #a39c8d;
+
+  /* 主色透明色阶（插画/装饰填充） */
+  --accent-tint: rgba(140, 47, 36, 0.07);
+  --accent-mist: rgba(140, 47, 36, 0.2);
+
+  /* 导航 */
+  --nav-bg: rgba(250, 249, 245, 0.95);
+
+  /* 字体 */
+  --serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --sans: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* --hand：手写注记体 → 学报页边旁注（斜体衬线）。
+     JournalHand 是"伪装成 normal 的斜体 face"：页面里的手写字号规则
+     （font shorthand 会重置 font-style）因此无需改动即可命中斜体字形；
+     中文回退宋体直立，与斜体拉丁混排即是旁注观感。 */
+  --hand: 'JournalHand', 'Songti SC', 'STSong', Georgia, serif;
+
+  /* 版式 */
+  --max: 740px;            /* 阅读宽度 */
+  --wide: 1020px;          /* 作品页宽度 */
+
+  /* 风格常数：全部直角 */
+  --radius-card: 0;
+  --radius-note: 0;
+}
+
+/* 斜体衬线旁注体（拉丁）。借系统斜体衬线字形，声明为 normal，
+   让 font shorthand 的 font-style 重置不影响命中。无命中时回退 --hand 栈。 */
+@font-face {
+  font-family: 'JournalHand';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local('Charter Italic'), local('Charter-Italic'),
+       local('Georgia Italic'), local('Georgia-Italic'),
+       local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'),
+       local('Book Antiqua Italic'), local('BookAntiqua-Italic');
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-deep); }
+
+::selection { background: rgba(140, 47, 36, 0.14); }
+
+img, svg { max-width: 100%; }

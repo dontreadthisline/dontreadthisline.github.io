@@ -45,6 +45,7 @@ const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}
 </Base>
 
 <style>
+  /* 只留布局；页头/正文/返回链的排版在主题（.note h1 / .lede / .prev） */
   .note {
     max-width: var(--max);
     margin: 0 auto;
@@ -58,23 +59,7 @@ const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}
     margin-bottom: 2.4rem;
   }
 
-  h1 {
-    font-family: var(--serif);
-    font-size: 1.9rem;
-    font-weight: 700;
-    line-height: 1.45;
-    margin: 0.3rem 0 0.7rem;
-  }
-
-  .lede {
-    margin-top: 1.1rem;
-    font-family: var(--serif);
-    color: var(--dim);
-    font-size: 1.02rem;
-  }
-
   .prev {
     margin-top: 3rem;
-    font-size: 14px;
   }
 </style>

@@ -1,0 +1,600 @@
+/* ------------------------------------------------------------------
+   journal 主题 elements — 全局语义元素类。
+   换主题时整文件重写：类名（语义契约）不变，长相全变。
+   journal 版式（不只是配色）：
+   · 刊头 masthead：顶 3px 墨线 + 居中衬线站名 + 两侧大写小注 + 居中导航
+   · 页头居中：大写小标 + 大号衬线标题 + 双底線（粗 2px + 细 1px）
+   · 发刊词：斜体署名 + 大号衬线宣言
+   · 目录式条目：卡片全部去框，行间细线分隔；作品条目带两位编号
+   · 批注/引文：左 3px 粗线 + 斜体；marginalia 脚注式（居中短线）
+------------------------------------------------------------------- */
+
+/* ---------- 刊头（masthead：顶线 + 站名 + 导航） ---------- */
+
+.masthead {
+  border-top: 3px solid var(--ink);
+  background: var(--nav-bg);
+}
+
+.m-band {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.m-meta {
+  font: 700 11px/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--faint);
+}
+
+.m-title .name {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.m-title .name b { color: var(--accent); font-weight: 700; }
+
+.m-title svg { margin-top: 5px; color: var(--accent); }
+
+.nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.nav .bar { padding: 0 28px; align-items: stretch; }
+
+.nav .links {
+  margin: 0 auto;
+  gap: 30px;
+  font-size: 12px;
+}
+
+.nav .links a {
+  color: var(--dim);
+  padding: 10px 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nav .links a .icon { display: inline-flex; }
+
+.nav .links a:hover { color: var(--accent); }
+
+.nav .links a.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- 状态徽章（印刷方块点） ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  background: transparent;
+}
+
+.badge.wip    { color: var(--st-wip); }
+.badge.wip::before    { background: var(--st-wip); border-color: var(--st-wip); }
+.badge.done   { color: var(--st-done); }
+.badge.done::before   { background: var(--st-done); border-color: var(--st-done); }
+.badge.dead   { color: var(--st-dead); }
+.badge.dead::before   { border-color: var(--st-dead); }
+.badge.soon   { color: var(--dim); }
+.badge.soon::before   { border-style: dashed; }
+
+/* ---------- 词下标记线 ---------- */
+
+.uline {
+  position: relative;
+  white-space: nowrap;
+}
+
+.uline svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.18em;
+  width: 100%;
+  height: 0.32em;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+/* ---------- 便签（marginalia · 脚注式） ---------- */
+
+.note-paper {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 2.4rem 0 0;
+  text-align: center;
+}
+
+.note-paper .tape {
+  display: none;
+}
+
+.note-paper::before {
+  content: '';
+  display: block;
+  width: 3.2em;
+  height: 1px;
+  background: var(--line-strong);
+  margin: 0 auto 1rem;
+}
+
+.note-paper .head {
+  font: italic 700 15px/1 var(--serif);
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.note-paper p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14.5px;
+  color: var(--dim);
+  line-height: 1.9;
+}
+
+/* ---------- 条目基类（目录式：无框，行间线在具体条目上） ---------- */
+
+.card {
+  display: block;
+  background: transparent;
+  border: none;
+  padding: 0;
+  position: relative;
+  color: inherit;
+}
+
+/* ---------- 箭头 ---------- */
+
+.arr {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--accent);
+  transition: transform 0.15s;
+}
+
+a:hover > .arr { transform: translateX(3px); }
+
+/* ---------- aha：页边批注（顿悟） ---------- */
+
+.aha {
+  position: relative;
+  margin: 2rem 0;
+  padding: 12px 20px 11px 22px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.aha::before {
+  content: 'aha —';
+  display: block;
+  font: italic 700 15px/1.4 var(--serif);
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+/* ---------- stuck：批注（卡点） ---------- */
+
+.stuck {
+  position: relative;
+  margin: 1.8rem 0;
+  padding: 11px 20px 10px 22px;
+  background: var(--stuck-bg);
+  border: 1px solid var(--alert-line);
+  border-left: 3px solid var(--alert);
+  font-family: var(--serif);
+  color: var(--stuck-ink);
+}
+
+.stuck::before {
+  content: '卡住了 —';
+  display: block;
+  font: italic 700 14px/1.4 var(--serif);
+  color: var(--alert);
+  margin-bottom: 3px;
+}
+
+/* ---------- 页头（kicker + h1，居中 + 双底線） ---------- */
+
+.kicker {
+  font: 700 12.5px/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+}
+
+.page-h1 {
+  font-family: var(--serif);
+  font-size: 2.35rem;
+  font-weight: 700;
+  margin: 0.45rem 0 0.75rem;
+  line-height: 1.35;
+}
+
+.page-head {
+  text-align: center;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 1rem;
+  margin-bottom: 1.6rem;
+  position: relative;
+}
+
+.page-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* ---------- 区块标题（sec-h：大写小标 + 衬线标题） ---------- */
+
+.sec-h {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0.55rem;
+  margin: 2.8rem 0 1.3rem;
+}
+
+.sec-h--tight {
+  font-size: 1.15rem;
+  margin: 2rem 0 1rem;
+}
+
+.hand-t {
+  font: 700 11px/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.more { margin-left: auto; font-family: var(--sans); font-size: 12.5px; font-weight: 400; color: var(--dim); letter-spacing: 0.02em; }
+.more:hover { color: var(--accent); }
+
+/* ---------- meta 行 ---------- */
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.meta-row .sep { color: var(--faint); }
+
+/* ---------- 发刊词（首页 hero） ---------- */
+
+.hero { border-bottom: 1px solid var(--line-strong); }
+
+.sig-hand {
+  font: italic 600 1.35rem/1 var(--hand);
+  color: var(--dim);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.55;
+  margin-top: 1.1rem;
+}
+
+/* ---------- 目录（首页领域区：单列条目） ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.field-card {
+  padding: 1.15rem 2px 1.05rem;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.cards .field-card:first-child { border-top: none; }
+
+.frow { display: flex; gap: 18px; align-items: flex-start; }
+.frow > div:first-child { flex: 1; }
+.femb { width: 46px; flex: none; margin-top: 4px; opacity: 0.9; }
+.fhead { display: flex; align-items: baseline; gap: 12px; }
+.fname { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; }
+.field-card:hover .fname { color: var(--accent-deep); }
+.hand-s { font: italic 600 1rem/1 var(--hand); color: var(--faint); }
+.fmotto { font-family: var(--serif); font-size: 13.5px; color: var(--dim); margin: 0.25rem 0 0.85rem; }
+.fstat { font-size: 11.5px; color: var(--faint); }
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; }
+
+.flatest {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+}
+.fl-label { font: italic 600 13.5px/1 var(--hand); color: var(--faint); }
+.fl-title { font-family: var(--serif); font-size: 0.98rem; color: var(--ink); flex: 1; }
+.field-card:hover .fl-title { color: var(--accent-deep); }
+
+.board { display: none; }
+
+/* ---------- 作品条目（WorkCard：编号目录条目） ---------- */
+
+.cabinet, .list { counter-reset: work; }
+
+.wcard { display: flex; gap: 16px; align-items: flex-start; padding: 1.1rem 2px; }
+.wcard--index { margin-bottom: 0; }
+.wcard--index + .wcard--index { border-top: 1px solid var(--line); }
+.list .wcard + .wcard { border-top: 1px solid var(--line); }
+
+.wcard::before {
+  counter-increment: work;
+  content: counter(work, decimal-leading-zero);
+  font: italic 700 14px/1 var(--serif);
+  color: var(--accent);
+  flex: none;
+  width: 2.4em;
+  margin-top: 0.5rem;
+}
+
+.mini { width: 34px; flex: none; margin-top: 4px; opacity: 0.92; }
+.mini .n { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+.mini .n.acc { fill: var(--accent); }
+.mini .e { stroke: var(--line-strong); stroke-width: 1.6; fill: none; }
+
+.wtitle { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.wcard:hover .wtitle { color: var(--accent-deep); }
+.tagline { font-size: 14px; color: var(--dim); margin: 0.3rem 0 0.6rem; }
+
+.wrow { display: flex; align-items: center; gap: 12px; }
+.wt { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; }
+.wcard:hover .wt { color: var(--accent-deep); }
+.wg { color: var(--dim); font-size: 14px; margin: 0.3rem 0 0.65rem; }
+
+/* ---------- 书架条目（EntryCard，领域页：左线条目） ---------- */
+
+.entry { border: none; border-left: 4px solid var(--accent); padding: 14px 20px 14px 24px; position: relative; background: transparent; }
+.entry::before { content: none; }
+.entry.ready { background: transparent; }
+.entry.ready:hover { background: var(--accent-tint); }
+.entry.ready:hover .et { color: var(--accent-deep); }
+.entry.soon { border-left-style: dashed; border-left-color: var(--line-strong); }
+
+.erow { display: flex; align-items: center; gap: 10px; }
+.et { font-family: var(--serif); font-size: 1.22rem; font-weight: 700; color: var(--ink); flex: 1; }
+.entry.soon .et { color: var(--ink-mute); font-weight: 600; }
+.eg { font-size: 14px; color: var(--dim); margin: 0.3rem 0 0.55rem; }
+
+.meta-row .ext { color: var(--dim); }
+.entry.ready:hover .ext { color: var(--accent); }
+
+/* ---------- now 批注（领域页） ---------- */
+
+.now-note {
+  margin: 1.6rem 0 2.2rem;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  padding: 12px 22px;
+  font-family: var(--serif);
+  color: var(--ink-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.now-note .hand-h { font: 700 12.5px/1 var(--sans); text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); flex: none; }
+
+/* ---------- aha room（首页顿悟摘录 · 引文块） ---------- */
+
+.hand-m { font: italic 700 1.5rem/1 var(--hand); color: var(--accent); }
+.fine { font-size: 12px; color: var(--faint); letter-spacing: 0.06em; }
+.quote { background: transparent; border: none; border-left: 3px solid var(--accent); padding: 4px 0 4px 24px; }
+.quote p { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--ink-soft); }
+.from { display: block; text-align: right; font: italic 500 14px/1 var(--hand); color: var(--dim); margin-top: 10px; }
+
+/* ---------- 领域徽记上色（emblems.ts 的 SVG 类） ---------- */
+
+.emblem-svg { width: 100%; height: auto; display: block; }
+.emb-bar { fill: rgba(140, 47, 36, 0.10); stroke: var(--accent); stroke-width: 1.2; }
+.emb-axis { stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
+.emb-curve { stroke: var(--accent-deep); stroke-width: 2; stroke-linecap: round; fill: none; }
+.emb-nabla { stroke: var(--accent); stroke-width: 2; stroke-linejoin: miter; fill: rgba(140, 47, 36, 0.07); }
+.emb-flux { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; fill: none; opacity: 0.8; }
+.emb-node { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+.emb-node.acc { fill: var(--accent); }
+.emb-node.out { stroke-width: 2; }
+.emb-edge { stroke: #5a5346; stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.emb-ring { stroke: var(--accent-deep); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.emb-hand-note { font: italic 600 17px var(--hand); fill: var(--dim); }
+.emb-book { stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: rgba(140, 47, 36, 0.04); }
+.emb-lines { stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; opacity: 0.65; }
+.emb-globe { stroke: var(--accent); stroke-width: 1.8; fill: rgba(140, 47, 36, 0.04); }
+.emb-lat, .emb-lon { stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; fill: none; opacity: 0.75; }
+.emb-route { stroke: var(--accent-deep); stroke-width: 2; stroke-linecap: round; fill: none; }
+.emb-pin { fill: var(--accent-deep); }
+.emb-token { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+.emb-token.q { fill: var(--panel); }
+.emb-token.hit { fill: rgba(140, 47, 36, 0.12); }
+.emb-link { stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; fill: none; opacity: 0.6; }
+.emb-link.strong { stroke: var(--accent-deep); stroke-width: 2; opacity: 1; }
+.emb-lambda { stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+
+/* ---------- 笔记流（首页 Flow） ---------- */
+
+.notelist { list-style: none; }
+.notelist li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 0.72rem 2px; border-bottom: 1px solid var(--line); }
+.ntitle { font-family: var(--serif); font-size: 1.02rem; color: var(--ink); flex: 1; }
+.ntitle:hover { color: var(--accent-deep); }
+.nmeta { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--faint); white-space: nowrap; }
+
+/* ---------- 笔记归档行（列表页，容器加 .journal） ---------- */
+
+.journal { list-style: none; }
+.journal li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 0.66rem 2px;
+  border-bottom: 1px solid var(--line);
+}
+.journal time {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.journal a {
+  font-family: var(--serif);
+  font-size: 1.03rem;
+  color: var(--ink);
+  flex: 1;
+}
+.journal a:hover { color: var(--accent-deep); }
+
+/* 年份分组标题（notes 列表页 .ynum） */
+.ynum {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- 笔记详情页头（居中 + 双底線） ---------- */
+
+.note header {
+  text-align: center;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 1.2rem;
+  position: relative;
+}
+
+.note header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.note header .meta-row { justify-content: center; }
+
+.note h1 {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0.45rem 0 0.75rem;
+}
+
+.note .lede {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--dim);
+  font-size: 1.02rem;
+}
+
+.note .prev { font-size: 13px; }
+
+/* ---------- about 页小节 ---------- */
+
+.hand-head {
+  font: 700 13px/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  margin: 2.6rem 0 0.8rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+}
+
+.now-list { font-family: var(--serif); }
+.now-list li { border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+.now-list b {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+.ps {
+  margin-top: 2.6rem;
+  font: italic 500 1.1rem/1.5 var(--hand);
+  color: var(--dim);
+}
+
+/* ---------- 404 ---------- */
+
+.big {
+  font-family: var(--serif);
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.say {
+  font-family: var(--serif);
+  color: var(--dim);
+  margin-top: 1rem;
+}
+
+/* ---------- 领域页 ---------- */
+
+.hero .motto { font-family: var(--serif); color: var(--dim); }
+
+/* ---------- 首页签名下的尺规线 ---------- */
+
+.sig-wave { color: var(--accent); align-self: center; }
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 640px) {
+  .m-meta { display: none; }
+  .nav .links { gap: 16px; }
+  .nav .links a { letter-spacing: 0.08em; }
+  .page-h1 { font-size: 1.9rem; }
+  .note h1 { font-size: 1.75rem; }
+}

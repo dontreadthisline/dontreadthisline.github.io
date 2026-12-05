@@ -1,0 +1,168 @@
+/* ------------------------------------------------------------------
+   terminal 主题 prose — 正文排版。
+   物种语汇：## / ### markdown 前缀、> 引用、代码块 = 终端窗口
+   （深色 shiki 双主题变量覆盖）、等宽三线表、注释行分隔。
+------------------------------------------------------------------- */
+
+/* ---------- 笔记正文 ---------- */
+
+.prose {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  counter-reset: sec;
+}
+
+/* math 型：推导优先，公式呼吸 */
+.layout-math .prose { line-height: 2.05; }
+.layout-math .prose .katex-display { margin: 1.9em 0; }
+
+/* code 型：紧凑 */
+.layout-code .prose { line-height: 1.75; font-size: 0.92rem; }
+.layout-code .prose pre { font-size: 13px; margin: 1.2em 0; }
+.layout-code .prose code { font-size: 0.9em; }
+
+.prose p { margin: 1.1em 0; }
+.prose h2 {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  margin: 2.2em 0 0.8em;
+  padding-bottom: 0.45em;
+  border-bottom: 1px dashed var(--line);
+}
+.prose h2::before {
+  counter-increment: sec;
+  content: '## ' counter(sec) ' ';
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+.prose h3 {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  margin: 1.8em 0 0.6em;
+}
+.prose h3::before {
+  content: '### ';
+  color: var(--term-aqua);
+}
+.prose ul, .prose ol { padding-left: 1.5em; margin: 1.1em 0; }
+.prose li { margin: 0.35em 0; }
+.prose li::marker { color: var(--accent); }
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: 0.15em 1.2em;
+  border-left: 3px solid var(--accent);
+  color: var(--dim);
+}
+.prose blockquote p::before { content: '> '; color: var(--faint); }
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: rgba(26, 28, 30, 0.85);
+  padding: 0.12em 0.35em;
+  border: 1px solid rgba(37, 39, 41, 0.9);
+  border-radius: 3px;
+}
+/* ---------- 代码块：终端窗口（深色 shiki 变量覆盖 + 三色交通灯 + 语言标签） ---------- */
+
+.prose pre {
+  margin: 1.4em 0;
+  padding: 26px 18px 14px;
+  border: 1px solid rgba(37, 39, 41, 0.95);
+  border-radius: var(--radius-card);
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.7;
+  position: relative;
+  /* shiki 双主题：内联 style 是 light 值，深色物种取 dark 变量 */
+  background: var(--shiki-dark-bg, #24292e) !important;
+  color: var(--shiki-dark, #e1e4e8) !important;
+}
+
+.prose pre span { color: var(--shiki-dark) !important; }
+
+/* 三色交通灯：窗口左上（终端微组件，一个伪元素画三盏灯） */
+.prose pre::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--term-red);
+  box-shadow: 10px 0 0 var(--term-yellow), 20px 0 0 var(--term-aqua);
+  opacity: 0.85;
+}
+
+/* 语言标签：右上角 ── python ── */
+.prose pre::after {
+  content: '── ' attr(data-language) ' ──';
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  font: 600 10px/1 var(--mono);
+  color: var(--faint);
+  padding: 2px 4px;
+  letter-spacing: 0.08em;
+  background: rgba(13, 14, 15, 0.6);
+  border-radius: 3px;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: 1em;
+  border: none;
+}
+
+.prose .katex-display {
+  margin: 1.4em 0;
+  overflow-x: auto;
+  padding: 0.3em 0;
+  color: var(--ink);
+}
+.prose img { border: 1px solid var(--line); }
+.prose table {
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  width: 100%;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+.prose th {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  text-align: left;
+  padding: 0.5em 0.8em 0.5em 0.4em;
+  border-bottom: 1px solid var(--line-strong);
+}
+.prose td {
+  font-family: var(--mono);
+  padding: 0.55em 0.8em 0.55em 0.4em;
+  vertical-align: top;
+  border-bottom: 1px dashed var(--line);
+}
+.prose tr:last-child td { border-bottom: none; }
+.prose td code { font-size: 0.88em; }
+.prose hr {
+  border: none;
+  border-top: 1px dashed var(--line-strong);
+  margin: 2.4em 0;
+}
+
+/* ---------- 静态正文（介绍页） ---------- */
+
+.prose-plain p {
+  font-family: var(--mono);
+  margin: 0.95em 0;
+  color: var(--ink-body);
+  font-size: 0.95rem;
+}
+
+.prose-plain strong { color: var(--amber); font-weight: 600; }

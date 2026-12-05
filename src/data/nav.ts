@@ -3,6 +3,9 @@
 export const SITE_NAME = 'aha<b>room</b>';
 export const SITE_TITLE = 'aha room';
 
+// 刊头两侧小注（Base.astro masthead）。语义：卷号 / 建站年份。
+export const MASTHEAD = { left: 'VOL. I', right: 'EST. 2026' };
+
 export interface NavLink {
   href: string;
   label: string;

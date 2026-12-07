@@ -115,9 +115,15 @@ export const fields: Field[] = [
     name: '地图',
     hand: 'maps —',
     motto: '把球面摊平、编号，再在格子上找路。',
-    now: '格网讲义成书了，路网的路由引擎也跑起来了。',
+    now: '格网讲义与索引讲义先后成书，路网的路由引擎也跑起来了。',
     emblem: 'globe',
     books: [
+      {
+        title: '索引大地',
+        tagline: '网格、四叉树、KD 树、R 树与空间填充曲线：把“附近”查得快——空间索引原理讲义',
+        href: 'https://dontreadthisline.github.io/index-lectures/',
+        date: '2026',
+      },
       {
         title: '铺满地球',
         tagline: '瓦片、Geohash 与 H3：把球面铺成格子的三种办法——格网原理讲义',

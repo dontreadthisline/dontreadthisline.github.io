@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- polar favicon：夜空中的月牙与星 -->
+  <rect width="64" height="64" rx="12" fill="#0F2A66"/>
+  <path d="M40 14 A 18 18 0 1 0 40 50 A 14 14 0 1 1 40 14 Z" fill="#F2E7CF"/>
+  <circle cx="20" cy="20" r="3" fill="#EFD98A"/>
+  <circle cx="14" cy="38" r="2" fill="#EFD98A" opacity="0.7"/>
+  <circle cx="24" cy="48" r="1.6" fill="#EFD98A" opacity="0.5"/>
+</svg>

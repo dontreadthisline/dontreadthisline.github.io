@@ -1,0 +1,59 @@
+/* ------------------------------------------------------------------
+   polar 主题 tokens — 星夜（梵高《星夜》× Parley footer 融合物种）。
+   中心隐喻：星夜的画布上，一块被奶油色照亮的深夜海报。
+   配色：午夜蓝三阶为底，奶油象牙为墨，暖金做高光。
+   落地页深底 + 阅读页奶油纸（双色反转在 .note 局部覆盖）。
+------------------------------------------------------------------- */
+
+:root {
+  /* 夜与面板 */
+  --paper: #0F2A66;              /* 主底：中夜蓝 */
+  --bg: #0D225E;                 /* 顶部亮部 */
+  --panel: #0B1B5E;              /* 深面板 */
+  --wash: rgba(11, 27, 94, 0.78);/* 批注底 */
+  --edge: #16337E;               /* 边框基色 */
+
+  /* 奶油字阶（夜上的墨） */
+  --ink: #F2E7CF;                /* 奶油象牙：标题/强调 */
+  --dim: #C9D3EC;                /* 浅蓝灰：正文/链接 */
+  --faint: #8B9CC4;              /* 远景字 */
+
+  --ink-soft: #E3D9BE;
+  --ink-paper: #D8CBA8;
+  --ink-mute: #B0BCD8;
+  --ink-body: #C9D3EC;
+
+  /* 交互：奶油为 accent（夜上的高光） */
+  --accent: #F2E7CF;
+  --accent-deep: #EFD98A;
+  --accent-ink: #FFF6E0;
+
+  /* 星夜画布色阶（StarryNight 组件读取） */
+  --sky-dark: #0A1C56;
+  --sky-mid: #214293;
+  --sky-light: #7188CE;
+  --hl-gold: #EFD98A;
+  --hl-cream: #F2E7CF;
+  --mountain-ink: #081A45;
+
+  /* 线 */
+  --line: rgba(242, 231, 207, 0.16);
+  --line-strong: rgba(242, 231, 207, 0.36);
+
+  /* 卡点信号（暖赭） */
+  --alert: #E8927C;
+  --alert-line: rgba(232, 146, 124, 0.35);
+  --stuck-bg: rgba(232, 146, 124, 0.08);
+  --stuck-ink: #E8C4B4;
+
+  /* 字体：衬线做标题（海报感），无衬线做正文；
+     --mono 映射到无衬线以兼容存量规则 */
+  --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+  --sans: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: var(--sans);
+  --hand: 'Caveat', cursive;
+
+  --radius: 2px;
+  --max: 46rem;
+  --wide: 64rem;
+}

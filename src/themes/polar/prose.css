@@ -1,0 +1,144 @@
+/* ------------------------------------------------------------------
+   polar 主题 prose — 正文排版（双色反转：奶油纸 + 钴蓝墨）。
+   落地页是夜（深蓝海报），阅读页是纸（被星夜照亮的一页）。
+   .note 容器局部覆盖 token，子树全部自动反转。
+------------------------------------------------------------------- */
+
+/* ---------- 笔记容器：夜 → 纸 ---------- */
+
+.note {
+  --paper: #F5EDD8;
+  --bg: #F2E7CF;
+  --panel: #EFE3C6;
+  --wash: rgba(226, 205, 160, 0.35);
+  --edge: #D8CBA8;
+  --ink: #12266B;
+  --dim: #3A4A85;
+  --faint: #7482AC;
+  --ink-soft: #2A3A78;
+  --ink-paper: #33427E;
+  --ink-mute: #5A6996;
+  --ink-body: #24356F;
+  --accent: #12266B;
+  --accent-deep: #8A6E14;
+  --accent-ink: #0A1B5E;
+  --line: rgba(18, 38, 107, 0.18);
+  --line-strong: rgba(18, 38, 107, 0.4);
+  --alert: #B4552F;
+  --alert-line: rgba(180, 85, 47, 0.4);
+  --stuck-bg: rgba(180, 85, 47, 0.06);
+  --stuck-ink: #8A4A2E;
+
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 3rem 28px 3.5rem;
+  background: var(--paper);
+  color: var(--ink-body);
+  border-radius: 0;
+  min-height: 60vh;
+}
+
+.note a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(18, 38, 107, 0.35); text-underline-offset: 3px; }
+.note a:hover { color: var(--accent-ink); }
+
+/* ---------- 正文 ---------- */
+
+.prose {
+  font-family: var(--sans);
+  font-size: 1rem;
+  counter-reset: sec;
+}
+
+/* math 型：推导优先，公式呼吸 */
+.layout-math .prose { line-height: 2.0; }
+.layout-math .prose .katex-display { margin: 1.9em 0; }
+
+/* code 型：紧凑 */
+.layout-code .prose { line-height: 1.78; font-size: 0.96rem; }
+.layout-code .prose pre { font-size: 13.5px; margin: 1.2em 0; }
+
+.prose p { margin: 1.15em 0; }
+.prose h2 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 2.3em 0 0.8em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--line);
+}
+.prose h2::before {
+  counter-increment: sec;
+  content: counter(sec, upper-roman) '. ';
+  color: var(--accent-deep);
+  font-family: var(--serif);
+  letter-spacing: 0.06em;
+}
+.prose h3 {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 1.8em 0 0.5em;
+}
+.prose h4 { font-weight: 700; color: var(--ink); margin: 1.5em 0 0.4em; }
+
+.prose ul, .prose ol { padding-left: 1.5em; margin: 1em 0; }
+.prose li { margin: 0.4em 0; line-height: 1.8; }
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: 0.2em 1.2em;
+  border-left: 3px solid var(--accent-deep);
+  color: var(--ink-mute);
+  font-style: italic;
+}
+.prose hr { border: none; border-top: 1px solid var(--line); margin: 2.4em auto; width: 38%; }
+
+/* 代码：奶油纸上的深蓝小窗 */
+.prose code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: rgba(18, 38, 107, 0.07);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.1em 0.4em;
+  color: var(--ink);
+}
+.prose pre {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  padding: 1em 1.2em;
+  overflow-x: auto;
+  line-height: 1.65;
+}
+.prose pre code { background: none; border: none; padding: 0; font-size: inherit; color: inherit; }
+
+/* shiki 深色主题变量适配（纸底）：把深色代码块当作"版画插图"保留深底 */
+.prose .astro-code,
+.prose pre.astro-code {
+  color: #d4be98;
+  background: #12266B;
+  border: 1px solid rgba(18, 38, 107, 0.6);
+}
+
+/* 表格 */
+.prose table { border-collapse: collapse; width: 100%; margin: 1.6em 0; font-size: 0.93em; }
+.prose th, .prose td { border: 1px solid var(--line-strong); padding: 0.45em 0.8em; text-align: left; }
+.prose th {
+  font-family: var(--serif);
+  font-weight: 600;
+  background: rgba(18, 38, 107, 0.06);
+  color: var(--ink);
+}
+
+/* KaTeX */
+.prose .katex { color: var(--ink); }
+
+/* 图片 */
+.prose img { max-width: 100%; border-radius: 4px; border: 1px solid var(--line); margin: 1.5em 0; }
+
+/* 脚注 */
+.prose .footnotes { margin-top: 2.6em; font-size: 0.9em; color: var(--ink-mute); }
+.prose .footnotes h2 { border-bottom: none; font-size: 1.05rem; }
+.prose .footnotes h2::before { content: ''; }

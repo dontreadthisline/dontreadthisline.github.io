@@ -1,98 +1,64 @@
 ---
-// 首页：签名 → 三领域入口卡 → 陈列柜（精选作品）→ 流水（笔记）→ aha room
-// 装配层：卡片/条目由组件渲染，视觉在主题 elements.css，这里只留布局。
+// 主页：纯落地页 —— 星夜画布上的深夜海报。
+// 左：大标语 + 社交图标；右：三列入口（领域 / 关于 / 博客·作品）。
+// 领域落地页是各领域的家；作品陈列在 /works/，笔记列表在 /notes/。
 import Base from '../layouts/Base.astro';
-import Underline from '../components/Underline.astro';
-import Scribble from '../components/Scribble.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import FieldCard from '../components/FieldCard.astro';
-import WorkCard from '../components/WorkCard.astro';
-import StatusBadge from '../components/StatusBadge.astro';
-import StarNight from '../components/StarNight.astro';
+import StarryNight from '../components/StarryNight.astro';
 import { getCollection } from 'astro:content';
-import { works } from '../data/works';
-import { ahas } from '../data/ahas';
 import { fields } from '../data/fields';
 
 const notes = (await getCollection('notes'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 4);
-
-const fmt = (d: Date) =>
-  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
-
-const aha = ahas[0];
+  .slice(0, 3);
 ---
 
-<Base title="aha room — 作品与学习笔记">
-  <!-- 星夜粒子背景：梵高漩涡气流 × 终端像素 -->
-  <StarNight />
-  <!-- 签名 -->
-  <section class="hero">
-    <div class="signline">
-      <span class="sig-hand">dontreadthisline</span>
-      <Scribble kind="sigWave" />
+<Base title="aha room — 作品与学习笔记" landing>
+  <StarryNight />
+  <main class="landing">
+    <div class="brand">
+      <h1>保持最纯粹的好奇心，<br />做一个依然愿意在海边<br /><span class="em">捡拾贝壳</span>的人。</h1>
+      <div class="icons">
+        <a href="https://github.com/dontreadthisline" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5.01 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+        </a>
+        <a href="/rss.xml" aria-label="RSS" title="RSS">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 11.5a8 8 0 0 1 8 8"/><path d="M4.5 5.5a14 14 0 0 1 14 14"/><circle cx="5.6" cy="18.4" r="1.6" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="mailto:dontreadthisline@example.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4.5 7l7.5 6 7.5-6"/></svg>
+        </a>
+      </div>
     </div>
-    <h1>
-      保持最纯粹的好奇心，做一个依然愿意在<Underline>海边捡拾贝壳</Underline>的人。
-    </h1>
-  </section>
 
-  <!-- 三领域入口 -->
-  <section class="fields">
-    <SectionHeader hand="fields" title="领域" />
-    <div class="cards">
-      {fields.map((f) => <FieldCard field={f} />)}
-    </div>
-    <Scribble kind="board" />
-  </section>
-
-  <!-- 陈列柜：精选作品 -->
-  <section class="cabinet">
-    <SectionHeader hand="cabinet" title="陈列柜 · 作品集" href="/works/" link="全部 →" />
-    {works.map((w) => <WorkCard work={w} variant="index" />)}
-  </section>
-
-  <!-- 流水：笔记 -->
-  <section class="flow">
-    <SectionHeader hand="journal" title="流水 · 笔记" href="/notes/" link="全部 →" />
-    <ul class="notelist">
-      {notes.map((n) => (
-        <li>
-          <a href={`/notes/${n.id}/`} class="ntitle">{n.data.title}</a>
-          <span class="nmeta">
-            <time>{fmt(n.data.date)}</time>
-            <StatusBadge status={n.data.status} />
-          </span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <!-- aha room -->
-  <section class="aharoom">
-    <div class="head">
-      <span class="hand-m">aha room</span>
-      <span class="fine">最近一次顿悟</span>
-    </div>
-    <div class="quote">
-      <p>{aha.text}</p>
-      <a class="from" href={aha.href}>— {aha.from}，{aha.date}</a>
-    </div>
-  </section>
+    <nav class="cols">
+      <div class="col">
+        <h2>领域</h2>
+        <ul>
+          {fields.map((f) => (
+            <li><a href={`/${f.key}/`}>{f.name}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="col">
+        <h2>关于</h2>
+        <ul>
+          <li><a href="/about/">介绍</a></li>
+          <li><a href="/about/#now">now</a></li>
+          <li><a href="/about/#contact">找到我</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h2>博客 · 作品</h2>
+        <ul>
+          {notes.map((n) => (
+            <li><a href={`/notes/${n.id}/`}>{n.data.title}</a></li>
+          ))}
+        </ul>
+        <div class="group">
+          <a class="more" href="/notes/">全部笔记 <span class="arrow">&rarr;</span></a>
+          <a class="more" href="/works/">作品陈列 <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </nav>
+  </main>
 </Base>
-
-<style>
-  /* 只留布局；字号/字体/色板在主题（.sig-hand / .hero h1 / .cards） */
-  .hero { max-width: var(--wide); margin: 0 auto; padding: 3.2rem 28px 2.2rem; }
-  .signline { display: flex; align-items: baseline; gap: 14px; }
-
-  .fields, .cabinet, .flow, .aharoom { max-width: var(--wide); margin: 0 auto; padding: 0 28px; }
-
-  .cards { padding-top: 0.4rem; }
-
-  .notelist { margin-bottom: 0; }
-
-  .aharoom { margin: 3rem auto 0; padding-bottom: 3.4rem; }
-  .aharoom .head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 0.7rem; }
-</style>

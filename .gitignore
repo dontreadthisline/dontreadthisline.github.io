@@ -21,3 +21,6 @@ pnpm-debug.log*
 
 # jetbrains
 .idea/
+
+# design prototypes (已迁移实现, 不入库)
+prototype/

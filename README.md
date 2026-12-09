@@ -1,6 +1,6 @@
 # workbench — 个人博客
 
-一个程序员的作品架与流水账。Astro 手搭，无前端框架；主题化的视觉层 + 首页星夜粒子（唯一 JS）。
+一个程序员的作品架与流水账。Astro 手搭，无前端框架；主题化的视觉层 + 首页星夜画布（流场笔触渲染，唯一 JS 岛）。
 
 ## 结构
 
@@ -9,7 +9,8 @@ src/
 ├── themes/               # 主题层：形状即风格，换主题=换物种
 │   ├── current.ts        # 当前主题转发层（SVG 资产，换主题改这一行）
 │   ├── current.css       # 当前主题转发层（CSS 三件套，换主题改这三行）
-│   ├── terminal/         # ★当前主题（终端会话·gruvbox 质感）六件套：
+│   ├── polar/            # ★当前主题（星夜：流场笔触画布·深夜蓝海报·双色阅读）
+│   ├── terminal/         # 终端会话（gruvbox 质感）
 │   ├── journal/          # 个人学报（暖白纸·学术深红·斜体旁注）
 │   └── sketch/           # 手绘墨蓝手账（本站初始主题）
 │       ├── tokens.css     #   色板/字体/圆角（想换气质先改这里）
@@ -22,10 +23,10 @@ src/
 │   ├── base.astro        # 刊头骨架 + 主题引入（换主题改 current 两文件 + favicon）
 │   └── note.astro        # 笔记正文骨架（排版在主题 prose.css）
 ├── components/           # 语义组件：只管结构布局，视觉在主题
-│   └── StarNight.astro   # 首页星夜粒子（颜色读主题 token，跨主题变色）
+│   └── StarryNight.astro # 首页星夜画布（流场笔触渲染，色板读主题 --sky-* token）
 ├── data/                 # works / fields / ahas / nav（内容扩展改这里）
 ├── pages/
-│   ├── index.astro       # 首页：最新作品 + 最近笔记
+│   ├── index.astro       # 首页：星夜落地页（三列入口，无刊头）
 │   ├── about.astro       # 自介 + now 页
 │   ├── [field].astro     # 领域落地页（数据驱动自动生成）
 │   ├── works/            # 作品索引（卡片可外链，如 tinyautograd 的项目页）
@@ -89,15 +90,13 @@ npm run preview   # 本地预览构建产物
 
 ## 待办
 
-### 主题物种（三套已就绪：terminal ★当前 / journal / sketch）
+### 主题物种（四套已就绪：polar ★当前 / terminal / journal / sketch）
 
 新主题按物种标准做：中心隐喻贯穿色板/字体/版式/徽记形状，
 套用六件套目录 + current 转发层，shiki 深色主题基建已就绪。
 
 - [ ] **赛博朋克**（cyber）：霓虹洋红/青双色 + 深黑；故障色差标题（text-shadow 红青错位）、
       切角卡片（clip-path）、发光边框、扫描线强化；aha/stuck = 霓虹标签
-- [ ] **梵高油画**（vangogh）：厚涂笔触纹理（SVG turbulence + 交叉影线）、画框卡片、
-      颜料色板（钴蓝/铭黄/橙）；星夜粒子换 token 即成原色星夜
 - [ ] **米开朗基罗手稿**（folio）：羊皮纸做旧（暗角 + 污渍 radial）、耦墨线描、
       罗马数字编号（I. II. III.）、镜像注记、尺规装饰；徽记换机械制图风
 

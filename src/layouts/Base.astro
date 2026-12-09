@@ -2,13 +2,14 @@
 interface Props {
   title: string;
   description?: string;
+  landing?: boolean;   // 落地页模式：不渲染刊头（导航内联在页面里）
 }
-const { title, description = '一个程序员的个人博客：作品与学习笔记。' } = Astro.props;
+const { title, description = '一个程序员的个人博客：作品与学习笔记。', landing = false } = Astro.props;
 import '../themes/current.css';
 import 'katex/dist/katex.min.css';
 import { SITE_NAME, NAV, MASTHEAD } from '../data/nav';
 import { navIcons, brandWave } from '../themes/current';
-import favicon from '../themes/terminal/favicon.svg?url';
+import favicon from '../themes/polar/favicon.svg?url';
 // 换主题：改 themes/current.css（三行）+ themes/current.ts（一行）+ favicon 一行
 
 const links = NAV;
@@ -26,28 +27,30 @@ const here = (href: string) =>
     <meta name="description" content={description} />
   </head>
   <body>
-    <header class="masthead">
-      <div class="m-band">
-        <p class="m-meta">{MASTHEAD.left}</p>
-        <a href="/" class="m-title" aria-label="首页">
-          <span class="name" set:html={SITE_NAME} />
-          <Fragment set:html={brandWave} />
-        </a>
-        <p class="m-meta">{MASTHEAD.right}</p>
-      </div>
-      <nav class="nav">
-        <div class="bar">
-          <div class="links">
-            {links.map((l) => (
-              <a href={l.href} class={here(l.href) ? 'active' : ''}>
-                <span class="icon" set:html={navIcons[l.icon]} />
-                <span class="label">{l.label}</span>
-              </a>
-            ))}
-          </div>
+    {!landing && (
+      <header class="masthead">
+        <div class="m-band">
+          <p class="m-meta">{MASTHEAD.left}</p>
+          <a href="/" class="m-title" aria-label="首页">
+            <span class="name" set:html={SITE_NAME} />
+            <Fragment set:html={brandWave} />
+          </a>
+          <p class="m-meta">{MASTHEAD.right}</p>
         </div>
-      </nav>
-    </header>
+        <nav class="nav">
+          <div class="bar">
+            <div class="links">
+              {links.map((l) => (
+                <a href={l.href} class={here(l.href) ? 'active' : ''}>
+                  <span class="icon" set:html={navIcons[l.icon]} />
+                  <span class="label">{l.label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </nav>
+      </header>
+    )}
 
     <main>
       <slot />

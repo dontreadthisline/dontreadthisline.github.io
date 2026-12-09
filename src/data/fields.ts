@@ -142,6 +142,12 @@ export const fields: Field[] = [
         href: 'https://dontreadthisline.github.io/py-osr/',
         date: '2026',
       },
+      {
+        title: 'rgeo',
+        tagline: '反地理编码原型：S2 cellkey 前缀区间召回、行政区 covering + PIP、规则打分与行政兜底，Go 在线 + Python 离线管线',
+        href: 'https://dontreadthisline.github.io/rgeo/',
+        date: '2026',
+      },
     ],
   },
   {

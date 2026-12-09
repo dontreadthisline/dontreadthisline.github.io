@@ -14,6 +14,16 @@ export interface Work {
 
 export const works: Work[] = [
   {
+    title: 'rgeo',
+    tagline: 'OSM + PostgreSQL + S2 的反地理编码：坐标进、地名出，配一本设计之书',
+    lang: 'Go + Python',
+    lines: 'Go ~3.8k / Py ~0.9k 行',
+    status: '读完了',
+    date: '2026',
+    repo: 'https://github.com/dontreadthisline/rgeo',
+    href: 'https://dontreadthisline.github.io/rgeo/',
+  },
+  {
     title: 'tinyautograd',
     tagline: 'MLX 之上约六百行 Python 的自动微分框架，配一本自包含的设计之书',
     lang: 'Python',

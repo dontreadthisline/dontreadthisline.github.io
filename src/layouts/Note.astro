@@ -1,34 +1,24 @@
 ---
-// Note.astro: 笔记详情布局。正文排版（.prose 及两套密度）在主题 prose.css；
-// 这里只管容器宽度、页头结构、marginalia 便签与返回链接。
 import Base from './Base.astro';
-import StatusBadge from '../components/StatusBadge.astro';
 import NotePaper from '../components/NotePaper.astro';
-import { render } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 
 interface Props {
-  entry: any;
+  entry: CollectionEntry<"notes">;
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const d = entry.data.date;
-const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+const date = entry.data.date.toISOString().slice(0,10);
 ---
 
-<Base title={`${entry.data.title} — aha room`} description={entry.data.summary}>
+<Base title={`${entry.data.title} — aha room`} description={entry.data.summary} landing>
   <article class={`note layout-${entry.data.layout}`}>
     <header>
-      <p class="kicker">note</p>
-      <h1>{entry.data.title}</h1>
-      <div class="meta-row">
-        <time datetime={d.toISOString().slice(0, 10)}>{dateStr}</time>
-        <span class="sep">/</span>
-        <StatusBadge status={entry.data.status} />
-        {entry.data.tags.length > 0 && (
-          <span class="sep">/</span>
-          <span>{entry.data.tags.join(' · ')}</span>
-        )}
+      <div class="note-origin">
+        <a href="/notes/">笔记</a>
+        <time datetime={date}>{date.replaceAll('-', '.')}</time>
       </div>
+      <h1>{entry.data.title}</h1>
       {entry.data.summary && <p class="lede">{entry.data.summary}</p>}
     </header>
 
@@ -38,28 +28,9 @@ const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}
 
     {entry.data.marginalia && <NotePaper head="回头看" text={entry.data.marginalia} />}
 
-    <p class="prev">
-      <a href="/notes/">← 回笔记列表</a>
-    </p>
+    <footer>
+      <a href="/notes/">返回笔记列表</a>
+      <span>{entry.data.tags.join(' · ')}</span>
+    </footer>
   </article>
 </Base>
-
-<style>
-  /* 只留布局；页头/正文/返回链的排版在主题（.note h1 / .lede / .prev） */
-  .note {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 3.2rem 24px 0;
-  }
-
-  /* code 型笔记：代码行更长，容器放宽 */
-  .note.layout-code { max-width: 860px; }
-
-  header {
-    margin-bottom: 2.4rem;
-  }
-
-  .prev {
-    margin-top: 3rem;
-  }
-</style>

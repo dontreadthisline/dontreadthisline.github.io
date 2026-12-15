@@ -14,7 +14,7 @@ export interface Field {
   motto: string;      // 领域一句话
   now: string;        // 现在在学什么（落地页手写便签）
   books: FieldBook[];
-  emblem?: 'riemann' | 'nabla' | 'graph' | 'globe';   // 落地页徽记；不配则回退为手绘书
+  emblem?: 'riemann' | 'nabla' | 'graph' | 'globe' | 'attn' | 'lambda';   // 落地页徽记；不配则回退为手绘书
 }
 
 export const fields: Field[] = [

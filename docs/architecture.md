@@ -1,3 +1,23 @@
+# 思想博物馆
+
+首页和各领域由 Astro 静态构建。首页通过 URL 片段选择展品，例如 [物理](/#physics)。进入展厅使用独立路径 /physics/。笔记索引、作品、关于页共用展馆配色与双栏排版，文章正文沿用暖黑配色，代码块使用 Shiki 深色高亮。
+
+## 维护入口
+
+- src/themes/museum/elements.css 中的 --center、--field 和 --edge-color 控制全站暖黑背景。
+- src/layouts/Collection.astro 组合内页标题和内容。studies.ts 定义书页、环架和螺壳的粒子生成器，布局由 collection.css 维护。
+
+- src/data/fields.ts 是领域、简介、书架的来源。src/themes/museum/catalog.ts 补充展品序号和英文名称。
+- src/pages/index.astro 与 src/pages/[field].astro 共用展品目录、渲染器和 gallery.css。正文排版在 elements.css 和 prose.css。
+- gallery.ts 负责展品选择、片段链接、键盘和滚轮。renderer.ts 负责 WebGL 点精灵、视角、动画、画布尺寸与降级。页面隐藏、画布离屏或系统偏好减少动态效果时停止连续绘制。
+- sculptures.ts 中的生成器通过 dot(x, y, z, light, size) 输出点。坐标系中心为原点，参考范围 1200 × 900，y 轴向下。随机数采用固定种子。图形用于艺术表达，不代表真实模型数据。
+- 添加领域时同步登记英文名、生成器和 public/museum 下的同名 WebP。静态图是 4:3 黑底展品画布截图，在关闭 JavaScript、WebGL 不可用或上下文丢失时显示。重绘展品后应更新对应静态图。
+- 首页通过底部领域悬停或点按、左右键、滚轮切换，拖动旋转。减少动态效果时仍可手动操作。验证时可对照 docs/design/museum-gallery.png。
+
+---
+
+> 以下保留早期主题方案与施工记录，当前实现以上文为准。
+
 # 模块与主题架构
 
 目标：把"页面结构"与"视觉风格"完全解耦。页面模块只管**语义与布局**，

@@ -1,4 +1,4 @@
-/* 当前主题 CSS 转发层。换主题改这三行 @import（同步改 current.ts 一行）。 */
-@import './polar/tokens.css';
-@import './polar/elements.css';
-@import './polar/prose.css';
+@import './museum/elements.css';
+@import './museum/prose.css';
+@import './museum/gallery.css';
+@import './museum/collection.css';

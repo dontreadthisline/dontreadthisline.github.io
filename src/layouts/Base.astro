@@ -1,85 +1,36 @@
 ---
+import 'katex/dist/katex.min.css';
+import '../themes/current.css';
+import { NAV, SITE_TITLE } from '../data/nav';
+import { favicon } from '../themes/current';
+
 interface Props {
   title: string;
   description?: string;
-  landing?: boolean;   // 落地页模式：不渲染刊头（导航内联在页面里）
+  landing?: boolean;
 }
 const { title, description = '一个程序员的个人博客：作品与学习笔记。', landing = false } = Astro.props;
-import '../themes/current.css';
-import 'katex/dist/katex.min.css';
-import { SITE_NAME, NAV, MASTHEAD } from '../data/nav';
-import { navIcons, brandWave } from '../themes/current';
-import favicon from '../themes/polar/favicon.svg?url';
-// 换主题：改 themes/current.css（三行）+ themes/current.ts（一行）+ favicon 一行
-
-const links = NAV;
-const here = (href: string) =>
-  Astro.url.pathname === href || Astro.url.pathname.startsWith(href);
 ---
-
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="icon" href={favicon} />
     <title>{title}</title>
     <meta name="description" content={description} />
   </head>
-  <body>
-    {!landing && (
-      <header class="masthead">
-        <div class="m-band">
-          <p class="m-meta">{MASTHEAD.left}</p>
-          <a href="/" class="m-title" aria-label="首页">
-            <span class="name" set:html={SITE_NAME} />
-            <Fragment set:html={brandWave} />
-          </a>
-          <p class="m-meta">{MASTHEAD.right}</p>
-        </div>
-        <nav class="nav">
-          <div class="bar">
-            <div class="links">
-              {links.map((l) => (
-                <a href={l.href} class={here(l.href) ? 'active' : ''}>
-                  <span class="icon" set:html={navIcons[l.icon]} />
-                  <span class="label">{l.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </nav>
-      </header>
-    )}
-
-    <main>
-      <slot />
-    </main>
+  <body class:list={{ landing }}>
+    <header class="masthead">
+      <a href="/" class="brand" aria-label="aha room 首页">
+        <img src={favicon} width="36" height="32" alt="" />{SITE_TITLE}
+      </a>
+      <nav aria-label="主导航">
+        {NAV.map(({href,label}) => (
+          <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main><slot /></main>
   </body>
 </html>
-
-<style>
-  /* 刊头骨架：三列（左 meta / 居中站名 / 右 meta）。视觉在主题。 */
-  .m-band {
-    max-width: var(--wide);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    padding: 1.5rem 28px 0.8rem;
-  }
-  .m-meta:last-child { text-align: right; }
-  .m-title {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    line-height: 1;
-  }
-  .nav { position: sticky; top: 0; z-index: 20; }
-  .nav .bar {
-    max-width: var(--wide);
-    margin: 0 auto;
-    display: flex;
-  }
-  .nav .links { display: flex; }
-</style>

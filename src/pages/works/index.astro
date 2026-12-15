@@ -1,30 +1,18 @@
 ---
-// 作品页：陈列柜。卡片由 WorkCard 渲染，视觉在主题 elements.css。
-import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import WorkCard from '../../components/WorkCard.astro';
+import Collection from '../../layouts/Collection.astro';
 import { works } from '../../data/works';
 ---
-
-<Base title="作品 — aha room">
-  <section class="page">
-    <PageHeader kicker="cabinet —">陈列柜</PageHeader>
-
-    <div class="list">
-      {works.map((w) => <WorkCard work={w} variant="page" />)}
-    </div>
-  </section>
-</Base>
-
-<style>
-  .page {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 3.2rem 24px 0;
-  }
-
-  .list {
-    display: grid;
-    gap: 1.1rem;
-  }
-</style>
+<Collection kind="works">
+  {works.map(work=>(
+    <section class="project">
+      <div class="dateline"><time>{work.date}</time><span>{work.lang}</span></div>
+      <h2><a href={work.href}>{work.title}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M4 20 20 4M5 4h15v15"/>
+        </svg>
+      </a></h2>
+      <p>{work.tagline}</p>
+      <div class="credits"><span>{work.lines}</span>{work.repo && <a href={work.repo}>GitHub</a>}</div>
+    </section>
+  ))}
+</Collection>

@@ -1,0 +1,63 @@
+/* The reading surface inherits the gallery palette and uses quieter contrast. */
+.note {
+  --body-ink:color-mix(in srgb,var(--ink) 88%,var(--field));
+  --wash:color-mix(in srgb,var(--ink) 7%,transparent);
+  width:min(88%, 43em);
+  margin:auto;
+  padding:clamp(2rem,6vh,5rem) 0 12vh;
+  font:400 clamp(17px,1.2vw,19px)/1.95 system-ui,"PingFang SC",sans-serif;
+  overflow-wrap:anywhere;
+}
+.note-origin,.note footer {
+  display:flex;align-items:baseline;justify-content:space-between;gap:1em;
+  flex-wrap:wrap;font-size:15px;color:var(--dim);
+}
+.note-origin time {font:italic 1.15em var(--serif);font-variant-numeric:tabular-nums}
+.note-origin a::before {content:"";display:inline-block;width:.48em;height:.48em;border:solid currentColor;border-width:0 0 1px 1px;transform:rotate(45deg);margin-right:.55em}
+.note h1 {
+  margin:.52em 0 .55em;
+  font:400 clamp(30px,3vw,48px)/1.4 var(--serif);
+  letter-spacing:.025em;text-wrap:balance;
+}
+.note header {padding-bottom:1.9em;border-bottom:1px solid var(--line);margin-bottom:2.1em}
+.lede {color:var(--dim);line-height:1.85}
+.note footer {margin-top:4em;padding-top:1.5em;border-top:1px solid var(--line)}
+.note footer span {font-size:.92em}
+.prose {color:var(--body-ink)}
+.prose p {margin:1.2em 0}
+.prose :is(h2,h3,h4) {margin:2em 0 .75em;line-height:1.5;font-family:var(--serif);font-weight:500;color:var(--ink)}
+.prose h2 {font-size:1.52em}
+.prose h3 {font-size:1.22em}
+.prose strong {font-weight:600;color:var(--ink)}
+.prose :is(ul,ol) {padding-left:1.5em}
+.prose li {margin:.4em 0}
+.prose li::marker {color:var(--dim)}
+.prose hr {border:0;border-top:1px solid var(--line);margin:2.5em auto;width:40%}
+.prose a,.note footer a,.note-origin a:hover {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.prose code {font:.89em/1.7 ui-monospace,Menlo,monospace;background:var(--wash);padding:.12em .3em;border-radius:3px;color:var(--ink)}
+.prose pre {
+  margin:1.7em 0;overflow:auto;padding:1.25em 1.4em;
+  font-size:16px;line-height:1.7;tab-size:4;
+  border:1px solid var(--line);
+}
+.prose pre code {padding:0;background:none;color:inherit}
+.prose pre.astro-code {background-color:color-mix(in srgb,var(--edge-color),#111 42%)!important}
+.prose pre.astro-code :where(span),
+.prose pre.astro-code {color:var(--shiki-dark,inherit)!important}
+.prose .katex {font-size:1.08em}
+.prose .katex-display {overflow-x:auto;padding:.55em 0;margin:1.3em 0;color:var(--ink)}
+.prose .katex-display > .katex {min-width:max-content}
+.prose img {max-width:100%;height:auto}
+.prose table {display:block;overflow:auto;border-collapse:collapse}
+.prose :is(th,td) {padding:.5em .8em;border:1px solid var(--line)}
+.prose blockquote,.aha,.stuck,.note-paper {border-left:1px solid var(--dim);padding:0 0 0 1.35em;margin:1.85em 0;color:var(--dim)}
+.aha,.note-paper {font-family:var(--serif);color:var(--ink)}
+.stuck {font-size:.94em}
+.note-paper {margin-top:3.5em}
+.note-paper .head {margin-bottom:.45em;color:var(--dim);font:14px system-ui}
+@media(max-width:680px) {
+  .note {padding-top:1.5rem;line-height:1.88}
+  .note header {padding-bottom:1.5em;margin-bottom:1.6em}
+  .note h1 {font-size:clamp(26px,7.2vw,34px)}
+  .prose pre {padding:1em;font-size:15px}
+}

@@ -1,64 +1,32 @@
 ---
-// 主页：纯落地页 —— 星夜画布上的深夜海报。
-// 左：大标语 + 社交图标；右：三列入口（领域 / 关于 / 博客·作品）。
-// 领域落地页是各领域的家；作品陈列在 /works/，笔记列表在 /notes/。
 import Base from '../layouts/Base.astro';
-import StarryNight from '../components/StarryNight.astro';
-import { getCollection } from 'astro:content';
-import { fields } from '../data/fields';
-
-const notes = (await getCollection('notes'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+import { catalog } from '../themes/museum/catalog';
 ---
-
-<Base title="aha room — 作品与学习笔记" landing>
-  <StarryNight />
-  <main class="landing">
-    <div class="brand">
-      <h1>保持最纯粹的好奇心，<br />做一个依然愿意在海边<br /><span class="em">捡拾贝壳</span>的人。</h1>
-      <div class="icons">
-        <a href="https://github.com/dontreadthisline" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5.01 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
-        </a>
-        <a href="/rss.xml" aria-label="RSS" title="RSS">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 11.5a8 8 0 0 1 8 8"/><path d="M4.5 5.5a14 14 0 0 1 14 14"/><circle cx="5.6" cy="18.4" r="1.6" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="mailto:dontreadthisline@example.com" aria-label="Email" title="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4.5 7l7.5 6 7.5-6"/></svg>
-        </a>
-      </div>
+<Base title="aha room — 思想博物馆" landing>
+  <div class="gallery">
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas><noscript><img src={`/museum/${catalog[0].key}.webp`} alt=""/></noscript>
     </div>
-
-    <nav class="cols">
-      <div class="col">
-        <h2>领域</h2>
-        <ul>
-          {fields.map((f) => (
-            <li><a href={`/${f.key}/`}>{f.name}</a></li>
-          ))}
-        </ul>
+    <div class="labels" aria-live="polite">
+      {catalog.map((field,i)=>(
+        <section data-exhibit={field.key} hidden={i!==0}>
+          <p class="edition">{field.number}</p>
+          <h1>{field.name}</h1>
+          <p lang="en">{field.title}</p>
+          <a href={`/${field.key}/`}>进入展厅 <svg viewBox="0 0 26 16"><path d="M0 8H24M17 1l7 7-7 7"/></svg></a>
+        </section>
+      ))}
+    </div>
+    <footer>
+      <nav aria-label="切换领域">
+        {catalog.map((field,i)=><a href={`/${field.key}/`} data-key={field.key} aria-current={i===0?'true':undefined}>{field.name}</a>)}
+      </nav>
+      <div class="switch">
+        {[-1,1].map(dir=><button data-step={dir} aria-label={dir<0?'上一件':'下一件'}>
+          <svg viewBox="0 0 26 16"><path d="M0 8H24M17 1l7 7-7 7"/></svg>
+        </button>)}
       </div>
-      <div class="col">
-        <h2>关于</h2>
-        <ul>
-          <li><a href="/about/">介绍</a></li>
-          <li><a href="/about/#now">now</a></li>
-          <li><a href="/about/#contact">找到我</a></li>
-        </ul>
-      </div>
-      <div class="col">
-        <h2>博客 · 作品</h2>
-        <ul>
-          {notes.map((n) => (
-            <li><a href={`/notes/${n.id}/`}>{n.data.title}</a></li>
-          ))}
-        </ul>
-        <div class="group">
-          <a class="more" href="/notes/">全部笔记 <span class="arrow">&rarr;</span></a>
-          <a class="more" href="/works/">作品陈列 <span class="arrow">&rarr;</span></a>
-        </div>
-      </div>
-    </nav>
-  </main>
+    </footer>
+  </div>
+  <script>import '../themes/museum/gallery';</script>
 </Base>

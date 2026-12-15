@@ -1,62 +1,36 @@
 ---
-// 领域落地页：/math/ /physics/ /code/ /map/ —— 聚合该领域下的书（外链独立仓库）
-// 视觉在主题 elements.css（.now-note / .entry 等），这里只留布局。
 import Base from '../layouts/Base.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 import EntryCard from '../components/EntryCard.astro';
-import Emblem from '../components/Emblem.astro';
-import { fields } from '../data/fields';
+import { catalog } from '../themes/museum/catalog';
 
 export function getStaticPaths() {
-  return fields.map((f) => ({ params: { field: f.key }, props: { field: f } }));
+  return catalog.map(field=>({params:{field:field.key}, props:{field}}));
 }
-
-const { field } = Astro.props;
+const {field}=Astro.props;
 ---
-
-<Base title={`${field.name} — aha room`} description={field.motto}>
-  <section class="page">
-    <header class="hero">
-      <div class="head-text">
-        <p class="kicker">{field.hand}</p>
-        <h1 class="page-h1">{field.name}</h1>
+<Base title={`${field.name} — aha room`} description={field.motto} landing>
+  <article class="hall">
+    <header>
+      <div>
+        <a href={`/#${field.key}`} class="return">返回展览</a>
+        <h1>{field.name}</h1>
+        <p lang="en">{field.title}</p>
         <p class="motto">{field.motto}</p>
       </div>
-
-      <!-- 领域徽记：主题 emblems.ts 按 key 取 -->
-      <div class="emblem" aria-hidden="true">
-        <Emblem emblem={field.emblem} />
-      </div>
+      <div class="stage" data-art={field.key}><canvas aria-hidden="true"></canvas><noscript><img src={`/museum/${field.key}.webp`} alt=""/></noscript></div>
     </header>
-
-    <div class="now-note">
-      <span class="hand-h">now</span>
-      {field.now}
-    </div>
-
-    <SectionHeader title={`书架 · ${field.books.length} 项`} tight />
-    <div class="list">
-      {field.books.map((b) => <EntryCard book={b} />)}
-    </div>
-
-    <p class="back"><a href="/">← 回书房</a></p>
-  </section>
+    <section class="shelf">
+      <h2>书架</h2>
+      <p>{field.now}</p>
+      {field.books.map(book=><EntryCard book={book}/>)}
+    </section>
+    <nav aria-label="其他展厅">{catalog.map(item=>
+      <a href={`/${item.key}/`} aria-current={item.key===field.key?'page':undefined}>{item.name}</a>
+    )}</nav>
+  </article>
+  <script>
+    import { mount } from '../themes/museum/renderer';
+    const stage=document.querySelector<HTMLElement>('[data-art]')!;
+    mount(stage).show(stage.dataset.art!);
+  </script>
 </Base>
-
-<style>
-  .page { max-width: var(--max); margin: 0 auto; padding: 3rem 24px 3.4rem; }
-
-  .hero { display: flex; align-items: center; gap: 20px; margin-bottom: 0.6rem; }
-  .head-text { flex: 1; }
-  @media (max-width: 560px) { .hero { flex-direction: column-reverse; align-items: flex-start; } .emblem { align-self: flex-end; } }
-
-  /* 领域页 h1 比通用 .page-h1 更大 */
-  .hero .page-h1 { font-size: 2.1rem; margin: 0.3rem 0 0.5rem; }
-  /* .motto 视觉在主题（.hero .motto） */
-
-  .emblem { flex: none; width: 200px; }
-
-  .list { display: grid; gap: 1rem; margin-bottom: 2.4rem; }
-
-  .back { margin-top: 2.6rem; font-size: 14px; }
-</style>

@@ -1,7 +1,6 @@
 ---
-// 笔记列表页：按年归档。行样式在主题 elements.css（.journal 系列）。
-import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
+// 笔记列表页：按年归档。行样式在主题 collection.css（.journal 系列）。
+import Collection from '../../layouts/Collection.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { getCollection } from 'astro:content';
 
@@ -21,40 +20,19 @@ const fmt = (d: Date) =>
   `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 ---
 
-<Base title="笔记 — aha room">
-  <section class="page">
-    <PageHeader kicker="notes —">流水账</PageHeader>
-    <p class="sub">
-      学习是主线，弃坑也是 honest record。状态三种：写着呢、读完了、弃坑。
-    </p>
-
-    {years.map((y) => (
-      <section class="year">
-        <h2 class="ynum">{y}</h2>
-        <ul class="journal">
-          {byYear.get(y)!.map((n) => (
-            <li>
-              <time>{fmt(n.data.date)}</time>
-              <a href={`/notes/${n.id}/`}>{n.data.title}</a>
-              <StatusBadge status={n.data.status} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </section>
-</Base>
-
-<style>
-  .page {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 3.2rem 24px 0;
-  }
-
-  .sub { color: var(--dim); margin-bottom: 2.6rem; }
-
-  .year { margin-bottom: 2.2rem; }
-
-  /* .ynum 视觉在主题 */
-</style>
+<Collection kind="notes">
+  {years.map((y) => (
+    <section class="year">
+      <h2 class="ynum">{y}</h2>
+      <ul class="journal">
+        {byYear.get(y)!.map((n) => (
+          <li>
+            <time>{fmt(n.data.date)}</time>
+            <a href={`/notes/${n.id}/`}>{n.data.title}<small>{n.data.summary}</small></a>
+            {n.data.status !== '读完了' && <StatusBadge status={n.data.status} />}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Collection>

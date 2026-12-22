@@ -16,6 +16,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Restore published Quarto books
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOKS_TAG: math-books-v1
+          BOOKS_SHA256: 70b54bbb5bb0fc5ef9760359bc1c3d59306c5dc6e95875c1807016ec6e08fbe4
+        run: |
+          gh release download "$BOOKS_TAG" --pattern math-books.tar.gz --dir "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/math-books.tar.gz"
+          echo "$BOOKS_SHA256  $archive" | sha256sum --check
+          tar -xzf "$archive" -C public
       - name: Install, build, and upload
         uses: withastro/action@v3
         with:

@@ -7,6 +7,24 @@ import rehypeKatex from 'rehype-katex';
 export default defineConfig({
   // Keep the bottom gallery navigation reachable in the mobile preview.
   devToolbar: { enabled: false },
+  vite: {
+    plugins: [{
+      name: 'quarto-directory-index',
+      // Quarto rewrites links ending in index.html to directory URLs.
+      // Match the static host's behavior for books served from public/ in dev.
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url) {
+            req.url = req.url.replace(
+              /^(\/math-books\/[\w-]+\/(?:book\/)?)(?=\?|$)/,
+              '$1index.html',
+            );
+          }
+          next();
+        });
+      },
+    }],
+  },
   site: 'https://dontreadthisline.github.io',
   markdown: {
     processor: unified({

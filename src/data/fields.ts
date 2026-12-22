@@ -4,6 +4,7 @@ export interface FieldBook {
   title: string;
   tagline: string;
   href?: string;      // 独立仓库的项目页；没有则渲染为"在攒"
+  mathBook?: string;  // 可选的本地 Quarto 预览，目录位于 public/math-books/
   date: string;
 }
 
@@ -23,30 +24,32 @@ export const fields: Field[] = [
     name: '数学',
     hand: 'math —',
     motto: '给工程问题找数学的根。',
-    now: '在攒：矩阵微分的笔记快能成章。',
+    now: '每个专题十讲，可以从一个问题读起。',
     emblem: 'riemann',
     books: [
       {
         title: '从复数到傅里叶变换',
-        tagline: '为物理与信号重建频率的语言：复数、旋转与频谱——一本 Quarto 书',
-        href: 'https://dontreadthisline.github.io/complex_to_fft/',
+        tagline: '一声掌声只响一次，怎么会有那么多频率？',
+        mathBook: 'complex_to_fft',
         date: '2026',
       },
       {
         title: '微积分的物理地图',
-        tagline: '为经典力学与电动力学重学微积分：两个母动作、一座桥、坐标无关性 —— 只重建翻译能力，不训练计算肌肉',
-        href: 'https://dontreadthisline.github.io/calculus_for_phiysics/',
+        tagline: '从车轮走过的路，到穿过一张网的水流。',
+        mathBook: 'calculus_for_phiysics',
         date: '2026',
       },
       {
         title: '矩阵微分',
-        tagline: '从标量求导到矩阵求导，形状不骗人',
-        date: '计划中',
+        tagline: '算预测时用的矩阵，求梯度时为什么翻了个面？',
+        mathBook: 'matrix-differentials',
+        date: '2026',
       },
       {
         title: 'Little Math for RL',
-        tagline: '强化学习刚好够用的那部分数学',
-        date: '计划中',
+        tagline: '强化学习的数学基础。从打烊前的一份饭，讲到策略梯度和优势估计。',
+        mathBook: 'little-math-for-rl',
+        date: '2026',
       },
     ],
   },

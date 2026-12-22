@@ -4,6 +4,14 @@
 
 ## 维护入口
 
+### 数学专题发布
+
+四本 Quarto 书的独立仓库和共用主题位于本地 `topics/`，生成页面位于 `public/math-books/`。博客 Git 忽略这两个目录。GitHub Pages 每次构建都会从博客仓库的 Release 下载已发布的网页，校验 SHA-256 后解压到 `public/`。新检出博客时，若没有本地预览，书架会直接打开线上专题。
+
+更新专题时，在有源码的机器上执行 `node topics/build.mjs`，检查 `/math/` 的书架和正文导航。用 `COPYFILE_DISABLE=1 tar -czf /tmp/math-books.tar.gz -C public math-books` 打包，再用 `shasum -a 256 /tmp/math-books.tar.gz` 计算校验值。将附件上传至新的 Release，更新 `.github/workflows/deploy.yml` 的 `BOOKS_TAG` 和 `BOOKS_SHA256` 后推送。保留旧版本附件便于回退。Release 附件只包含网页，写作源文件需另行备份。
+
+### 博客主题
+
 - src/themes/museum/elements.css 中的 --center、--field 和 --edge-color 控制全站暖黑背景。
 - src/layouts/Collection.astro 组合内页标题和内容。studies.ts 定义书页、环架和螺壳的粒子生成器，布局由 collection.css 维护。
 

@@ -24,3 +24,7 @@ pnpm-debug.log*
 
 # design prototypes (已迁移实现, 不入库)
 prototype/
+
+# Independent Quarto books and their local previews
+/topics/
+/public/math-books/

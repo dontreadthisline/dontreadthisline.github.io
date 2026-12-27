@@ -1,0 +1,23 @@
+---
+import Collection from '../layouts/Collection.astro';
+import { books, volume } from '../data/books';
+---
+<Collection kind="books">
+  {books.length === 0 && (
+    <section class="project">
+      <div class="dateline">PDF</div>
+      <p>还没有上架的书。在线讲义收在各自的展厅里。</p>
+      <div class="credits"><a href="/map/">读地图讲义 →</a></div>
+    </section>
+  )}
+  {books.map(volume).map(({title,href},i)=>(
+    <section class="project">
+      <div class="dateline">{String(i+1).padStart(2,'0')}<span>PDF</span></div>
+      <h2><a href={href} aria-label={title+'，打开 PDF'}>{title}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M4 20 20 4M5 4h15v15"/>
+        </svg>
+      </a></h2>
+    </section>
+  ))}
+</Collection>

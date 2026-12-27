@@ -141,19 +141,19 @@ export const fields: Field[] = [
       },
       {
         title: 'py-osr',
-        tagline: '起点在辅路，终点在街对面。跟着一次路线查询，看坐标怎样落到道路上，单行线和出行方式怎样改变 A* 的选择。',
+        tagline: '北街添了两条禁止机动车通行的步道。往西开的车仍走原路，路由器报出的里程却多了 444 米。用一份小地图复现这次变化。',
         href: 'https://dontreadthisline.github.io/py-osr/',
         date: '2026',
       },
       {
         title: 'rgeo',
-        tagline: '同一个坐标可能落在商场里，离地铁口也很近。反地理编码要先找出附近的地物，再决定用哪个名字描述这里。',
+        tagline: '从市场天井向东走五米，定位就从书亭变成了市场。到第二十米才碰到墙。把这段路上的地址、距离和得分画在一起。',
         href: 'https://dontreadthisline.github.io/rgeo/',
         date: '2026',
       },
       {
         title: 'isodistance',
-        tagline: '沿河骑三公里，能到对岸吗？从一座桥和几条岔路出发，比较四种寻找骑行等距点的方法。',
+        tagline: '从北京一处街口出发，沿路骑三公里。每五度选一个目的地，截出 23 个点。逐街检查，找到 181 个。两份记录可以叠在图上看。',
         href: 'https://dontreadthisline.github.io/isodistance/',
         date: '2026',
       },

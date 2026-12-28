@@ -78,7 +78,7 @@ export const fields: Field[] = [
     name: '系统设计',
     hand: 'systems —',
     motto: '小而能读完的东西。',
-    now: '终端、RAG、图桥、数字雨：小东西们排着队。',
+    now: '一个终端模拟器，一个自动微分框架。',
     emblem: 'graph',
     books: [
       {
@@ -89,26 +89,8 @@ export const fields: Field[] = [
       },
       {
         title: 'tinyautograd',
-        tagline: 'MLX 之上约六百行的自动微分框架，配一本设计之书',
+        tagline: '从一次求导读懂计算图、惰性求值和 MLX 的分工。',
         href: 'https://dontreadthisline.github.io/tinyautograd/',
-        date: '2026',
-      },
-      {
-        title: 'vibe-neo-matrix',
-        tagline: 'Matrix 数字雨 TUI：Rust + ratatui，还接了 Claude Code 会话',
-        href: 'https://dontreadthisline.github.io/vibe-neo-matrix/',
-        date: '2026',
-      },
-      {
-        title: 'easy-img-claude',
-        tagline: '给看不见图的 LLM 架桥：Claude Code 里的图转文工具',
-        href: 'https://dontreadthisline.github.io/easy-img-claude/',
-        date: '2026',
-      },
-      {
-        title: 'vibe-vanilla-rag',
-        tagline: '不靠框架的极简 RAG：向量 + BM25 + 实体图三路召回，加权融合后重排',
-        href: 'https://dontreadthisline.github.io/vibe-vanilla-rag/',
         date: '2026',
       },
     ],

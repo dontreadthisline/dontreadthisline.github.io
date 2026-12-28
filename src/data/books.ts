@@ -1,5 +1,14 @@
 // 每本书添加一个 PDF 地址。书名取文件名，可用 { title, href } 自定。
-export const books: (string | { title: string; href: string })[] = [];
+export const books: (string | { title: string; href: string })[] = [
+  {
+    title: '定理机器证明的历史',
+    href: 'https://dontreadthisline.github.io/machine-prof/main.pdf',
+  },
+  {
+    title: '数字地图的数学基础',
+    href: 'https://dontreadthisline.github.io/mathematics-of-digital-maps/main.pdf',
+  },
+];
 
 export function volume(item: (typeof books)[number]) {
   const href = typeof item === 'string' ? item : item.href;

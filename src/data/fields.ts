@@ -122,9 +122,9 @@ export const fields: Field[] = [
         date: '2026',
       },
       {
-        title: 'py-osr',
-        tagline: '北街添了两条禁止机动车通行的步道。往西开的车仍走原路，路由器报出的里程却多了 444 米。用一份小地图复现这次变化。',
-        href: 'https://dontreadthisline.github.io/py-osr/',
+        title: 'go-osr',
+        tagline: '从道路匹配到最短路搜索，比较按里程和按时间成本规划路线的差异，说明 Go 路由服务如何生成路线与导航指引。',
+        href: 'https://dontreadthisline.github.io/go-osr/',
         date: '2026',
       },
       {

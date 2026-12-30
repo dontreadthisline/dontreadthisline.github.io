@@ -3,6 +3,35 @@ import Collection from '../layouts/Collection.astro';
 ---
 
 <Collection kind="about">
+  <Fragment slot="rail">
+    <h2 class="hand-head">手艺</h2>
+    <ul class="now-list">
+      <li><b>编程语言</b> Go、Python、C++、Rust</li>
+      <li><b>软件工具</b> Neovim、Ghostty、herdr、omp、Typora</li>
+      <li><b>脚本语言</b> CMake、Make、Bash、Lua</li>
+      <li><b>外语技能</b> 良好的英语阅读能力</li>
+      <li><b>文档撰写</b> 用 <a href="https://astro.build/">Astro</a> 搭博客、<a href="https://typst.app/">Typst</a> 排文档</li>
+      <li><b>个人信仰</b> <a href="https://suckless.org/">软件极简主义</a>的终极教徒，终身学习的践行者</li>
+      <li>I use <a href="https://omarchy.org/">Omarchy</a>, yet another Linux distribution based on <a href="https://archlinux.org/">Arch</a>, by the way. :)</li>
+    </ul>
+    <h2 class="hand-head">工作经历</h2>
+    <ul class="now-list dates">
+      <li><b>2023.12–至今</b> xx-xxx · 服务端研发</li>
+      <li><b>2021.07–2023.11</b> 作业帮 Question.AI · 服务端研发</li>
+    </ul>
+    <h2 class="hand-head">教育经历</h2>
+    <ul class="now-list dates">
+      <li><b>2018.09–2021.06</b> 北京邮电大学 · 计算机科学技术 · 硕士</li>
+      <li><b>2014.09–2018.06</b> 山东理工大学 · 能源与动力工程 · 本科</li>
+    </ul>
+    <h2 class="hand-head">个人兴趣</h2>
+    <ul class="now-list">
+      <li>动漫、电影，以及闲暇时的书籍阅读</li>
+      <li>游戏：Switch 和 Xbox，偏爱银河恶魔城类游戏</li>
+      <li>利用 AI 工具探索个人学习（coding & 数理）的边界</li>
+    </ul>
+  </Fragment>
+
   <div class="prose-plain">
     <p>
       程序员。这个时代的程序员。
@@ -11,6 +40,7 @@ import Collection from '../layouts/Collection.astro';
       AI 的发展快到让人来不及消化：超长的上下文、远超人类的试错能力、随叫随到的工具集。
       过去，程序员靠领域积累、靠业务熟悉度，在就业市场上换一席之地 —— 这条路正在被彻底击碎。
       顶尖数学家已经承认在智力活动上比不过超级模型，编程就更不必说了。
+      顶尖数学家已经承认在智力活动上比不过超级模型，程序员就更不必说了。
     </p>
     <p>
       和 AI 比写代码，就像和赛车赛跑。这场比赛不值得报名。

@@ -1,0 +1,8 @@
+---
+interface Props { study: string }
+const { study } = Astro.props;
+---
+<div class="stage" data-study={study} aria-hidden="true">
+  <canvas></canvas>
+  <noscript><img src={`/museum/${study}.webp`} alt=""/></noscript>
+</div>

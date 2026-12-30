@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import Stage from '../components/Stage.astro';
 const sections = {
   notes:{name:'笔记',en:'Notes'},
   books:{name:'书籍',en:'Books'},
@@ -10,17 +11,19 @@ interface Props { kind:keyof typeof sections }
 const {kind}=Astro.props;
 const study = kind;
 const {name,en}=sections[kind];
+const rail = Astro.slots.has('rail');
 ---
 <Base title={`${name} — aha room`} landing>
-  <article class="collection">
+  <article class="collection" class:list={{rail}}>
     <header>
-      <div><h1>{name}</h1><p lang="en">{en}</p></div>
-      <div class="stage" data-study={study} aria-hidden="true">
-        <canvas></canvas>
-        <noscript><img src={`/museum/${study}.webp`} alt=""/></noscript>
-      </div>
+      {!rail && <div><h1>{name}</h1><p lang="en">{en}</p></div>}
+      {!rail && <Stage study={study}/>}
+      {rail && <slot name="rail"/>}
     </header>
-    <div class="contents"><slot /></div>
+    <div class="contents">
+      <slot/>
+      {rail && <Stage study={study}/>}
+    </div>
   </article>
 </Base>
 

@@ -29,17 +29,33 @@
 .project a:hover svg {transform:translate(3px,-3px)}
 .credits {margin-top:1.5rem;flex-wrap:wrap;gap:12px}
 .credits a {margin-left:auto}
-.credits a,#contact a {color:var(--ink);text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:.3em}
+.credits a {color:var(--ink);text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:.3em}
 .collection .prose-plain {font:inherit}
 .prose-plain p:first-child {font:400 clamp(23px,2vw,36px)/1.6 var(--serif);margin:0 0 1em}
 .footnote {color:var(--dim);font-family:var(--serif);margin:2.5rem 0}
 #contact {border-top:1px solid var(--line);padding-top:1.5rem;margin-top:2rem}
+.hand-head {font:italic 25px/1.4 var(--serif);color:var(--dim);margin:2.6rem 0 .7rem}
+.now-list {list-style:none}
+.now-list li {border-top:1px solid var(--line);padding:.65rem 0}
+.now-list b {font:400 14px/1.5 system-ui;color:var(--dim)}
+.collection.rail>header {position:static;display:block;margin-bottom:0}
+.collection.rail .hand-head:first-of-type {margin-top:0}
+.collection.rail .contents {display:flex;flex-direction:column}
+.collection.rail .contents>* {flex:none}
+.collection.rail .contents .stage {flex:1 1 auto;aspect-ratio:auto;min-height:260px;max-height:560px;width:min(92%,700px);margin:2.5rem 0 0 auto}
+.now-list.dates li {white-space:nowrap;font-size:clamp(10.5px,3.35vw,15px)}
+.now-list.dates b {font-size:.93em}
+@media(max-width:1100px) {
+  .collection.rail {display:block;width:88%}
+  .collection.rail>header {margin-bottom:2rem}
+}
 .prose-plain p {margin:1.4em 0}
 .project h2 a:hover,.credits a:hover,#contact a:hover {text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 .journal a:hover small {color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.project svg,.arr {transition:none}}
 @media(max-width:820px) {
   .collection {display:block;width:88%;padding-top:36px}
+  .collection.rail .contents .stage {width:100%;min-height:220px;max-height:420px;margin:2rem 0 0}
   .collection>header {position:static;display:flex;align-items:center;justify-content:space-between;margin-bottom:3rem}
   .collection .stage {width:48%;max-width:230px;margin:0}
   .collection h1 {font-size:42px}

@@ -1,38 +1,21 @@
 ---
-// 笔记列表页：按年归档。行样式在主题 collection.css（.journal 系列）。
 import Collection from '../../layouts/Collection.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
 import { getCollection } from 'astro:content';
 
-const all = (await getCollection('notes')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+const notes = (await getCollection('notes')).sort((a,b) =>
+  (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0) || a.id.localeCompare(b.id)
 );
-
-const byYear = new Map<number, typeof all>();
-for (const n of all) {
-  const y = n.data.date.getFullYear();
-  if (!byYear.has(y)) byYear.set(y, []);
-  byYear.get(y)!.push(n);
-}
-const years = [...byYear.keys()].sort((a, b) => b - a);
-
-const fmt = (d: Date) =>
-  `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 ---
-
 <Collection kind="notes">
-  {years.map((y) => (
-    <section class="year">
-      <h2 class="ynum">{y}</h2>
-      <ul class="journal">
-        {byYear.get(y)!.map((n) => (
-          <li>
-            <time>{fmt(n.data.date)}</time>
-            <a href={`/notes/${n.id}/`}>{n.data.title}<small>{n.data.summary}</small></a>
-            {n.data.status !== '读完了' && <StatusBadge status={n.data.status} />}
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+  <ol class="journal">
+    {notes.map(({id,data}, index) => (
+      <li>
+        <span class="number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
+        <a href={`/notes/${id}/`}>
+          {data.title}
+          {data.summary && <small>{data.summary}</small>}
+        </a>
+      </li>
+    ))}
+  </ol>
 </Collection>

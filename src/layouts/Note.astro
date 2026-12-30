@@ -8,7 +8,7 @@ interface Props {
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const date = entry.data.date.toISOString().slice(0,10);
+const date = entry.data.date?.toISOString().slice(0,10);
 ---
 
 <Base title={`${entry.data.title} — aha room`} description={entry.data.summary} landing>
@@ -16,7 +16,7 @@ const date = entry.data.date.toISOString().slice(0,10);
     <header>
       <div class="note-origin">
         <a href="/notes/">笔记</a>
-        <time datetime={date}>{date.replaceAll('-', '.')}</time>
+        {date && <time datetime={date}>{date.replaceAll('-', '.')}</time>}
       </div>
       <h1>{entry.data.title}</h1>
       {entry.data.summary && <p class="lede">{entry.data.summary}</p>}

@@ -21,31 +21,57 @@ const leaves:Generator=(dot,r)=>{
   }
 };
 
-// Concentric armillary bands, each rotating about a different axis.
-const armillary:Generator=(dot,r)=>{
-  for(let i=0;i<5;i++){
-    const radius=402-i*59;
-    const angle=i*.68-.62;
-    for(let n=0;n<19500;n++){
-      const a=tau*r(), b=tau*r();
-      const width=10+5*cos(a*2);
-      const x=(radius+width*cos(b))*cos(a);
-      const y=(radius+width*cos(b))*sin(a)*.52+width*sin(b);
-      const z=radius*sin(a)*.85;
-      const shine=pow(.5+.5*cos(a*3+angle),6);
-      const edge=pow(.5+.5*cos(b+.6),5);
-      dot(x*cos(angle)-y*sin(angle),x*sin(angle)+y*cos(angle),z,
-        (.035+.47*shine+.18*edge)*(.4+r()),1+r());
-    }
-    // Index marks at five-degree intervals on the two outer rims.
-    if(i<2) for(let j=0;j<72;j++) {
-      const a=tau*j/72;
-      for(let k=0;k<(j%6===0?46:22);k++){
-        const x=(radius+15+k)*cos(a),y=(radius+15+k)*sin(a)*.52;
-        dot(x*cos(angle)-y*sin(angle),x*sin(angle)+y*cos(angle),radius*sin(a)*.85,.34);
-      }
+// The barbs sweep towards the tip. Small gaps follow the grain of the vane.
+const quill:Generator=(dot,r)=>{
+  function strand(t:number,side:number,v:number,light:number){
+    const w=side*v*164*pow(Math.max(0,sin(PI*t)),.72)*(side===1?.78:1);
+    const u=t+.14+v*.19*(1-t);
+    const x=-435+874*u, y=338-695*u-106*sin(u*PI);
+    dot(.88*(x+w*.61)-32,.88*(y+w*.86)+24,w*.32+sin(u*PI)*90-45,light,1.65);
+  }
+  for(let i=0;i<14500;i++){
+    const t=r()-.18;
+    strand(t,0,0,.68);
+  }
+  for(const side of [-1,1]) for(let i=0;i<410;i++){
+    const t=(i+r())/410;
+    const cut=sin(32*t+side*3)>.995 || sin(77*t+side)>.993;
+    const length=cut?.32+r()*.36:.97+r()*.03;
+    const sheen=.07+.31*pow(.5+.5*cos(12*t+side),4);
+    for(let k=0;k<145;k++){
+      const v=r()*length;
+      strand(t,side,v,(sheen+.38*pow(v,8))*(.35+r()));
     }
   }
+};
+
+// Folded paper crane. Adjacent facets share vertices and catch different light.
+const crane:Generator=(dot,r)=>{
+  type Point=[number,number,number];
+  const fold=(a:Point,b:Point,c:Point,tone:number)=>{
+    const area=Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))/2;
+    for(let i=0;i<area*.68+1800;i++){
+      let u=r(),v=r();
+      if(u+v>1){u=1-u;v=1-v;}
+      if(i<1800){u=r();v=0;}
+      const axis=(j:number)=>a[j]+u*(b[j]-a[j])+v*(c[j]-a[j]);
+      dot(axis(0),axis(1),axis(2),i<1800?.41:tone*(.3+v+r()),1.6);
+    }
+  };
+  const breast:Point=[-149,99,53],tail:Point=[191,68,19],keel:Point=[13,252,12];
+  const back:Point=[-10,9,-62],wing:Point=[52,127,134],tip:Point=[464,-290,175];
+  const neck:Point=[-337,-138,16],head:Point=[-384,-85,26];
+  fold([-274,-344,-216],back,breast,.17);
+  fold(back,[-274,-344,-216],tail,.056);
+  fold([509,-49,-89],tail,back,.27);
+  fold(neck,breast,back,.29);
+  fold(breast,neck,head,.1);
+  fold([-502,9,31],neck,head,.46);
+  fold(breast,keel,wing,.29);
+  fold(keel,tail,wing,.09);
+  fold(breast,wing,back,.13);
+  fold(wing,tip,back,.28);
+  fold(tip,tail,wing,.095);
 };
 
 // A logarithmic spiral swept by a widening, finely ribbed shell.
@@ -66,4 +92,4 @@ const nautilus:Generator=(dot,r)=>{
   }
 };
 
-export const studies:Record<string,Generator>={notes:leaves,works:armillary,about:nautilus};
+export const studies:Record<string,Generator>={books:leaves,notes:quill,works:crane,about:nautilus};

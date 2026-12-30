@@ -15,10 +15,9 @@
 .year+.year {margin-top:4rem}
 .journal {list-style:none}
 .journal li {position:relative;border-top:1px solid var(--line);padding:1.7em 0 1.7em 5.2em}
-.journal time {position:absolute;left:0;top:1.72em;font:italic 1.07em/1.55 var(--serif);color:var(--dim)}
+.journal .number {position:absolute;left:0;top:1.72em;font:italic 1.07em/1.55 var(--serif);color:var(--dim)}
 .journal a {display:block;font:400 clamp(21px,1.65vw,32px)/1.55 var(--serif)}
 .journal small,.project p {display:block;font:400 1rem/1.85 system-ui;color:var(--dim);margin:.65rem 0}
-.journal .badge {font-size:13px}
 
 .project {padding:0 0 2.3rem}
 .project+.project {border-top:1px solid var(--line);padding-top:2.3rem}
@@ -46,9 +45,8 @@
   .collection h1 {font-size:42px}
   .collection [lang=en] {font-size:25px}
   .journal li {padding:1.3em 0}
-  .journal time {position:static;font-size:16px}
+  .journal .number {position:static;font-size:16px}
   .journal a {margin-top:.5rem}
-  .journal .badge {position:absolute;right:0;top:1.65rem}
   .journal small {font-size:15px}
 }
 @media(max-width:360px) {
@@ -59,4 +57,10 @@
 .landing:not(:has(.gallery)) {
   --center:color-mix(in srgb,var(--field),var(--edge-color) 24%);
   --dim:color-mix(in srgb,var(--ink) 90%,var(--edge-color));
+}
+
+@media (min-width: 761px) {
+  .collection:has(.contents:empty) {display:block}
+  .collection:has(.contents:empty)>header {position:static;display:flex;align-items:center;justify-content:space-between}
+  .collection:has(.contents:empty) .stage {width:64%;margin:0}
 }

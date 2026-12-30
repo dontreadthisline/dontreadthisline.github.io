@@ -1,11 +1,10 @@
-// 三领域：聚合入口。书/长项目的实体住在各自独立仓库，
-// 这里只登记条目和链接。没有实体的条目不编链接，落地页上诚实标"在攒"。
+// 专题目录。仅为已发布的项目提供链接。
 export interface FieldBook {
   title: string;
   tagline: string;
-  href?: string;      // 独立仓库的项目页；没有则渲染为"在攒"
+  href?: string;      // 独立仓库的项目页
   mathBook?: string;  // 可选的本地 Quarto 预览，目录位于 public/math-books/
-  date: string;
+  date?: string;
 }
 
 export interface Field {
@@ -13,7 +12,7 @@ export interface Field {
   name: string;
   hand: string;       // 手写体英文小标
   motto: string;      // 领域一句话
-  now: string;        // 现在在学什么（落地页手写便签）
+  now: string;        // 书架导读
   books: FieldBook[];
   emblem?: 'riemann' | 'nabla' | 'graph' | 'globe' | 'attn' | 'lambda';   // 落地页徽记；不配则回退为手绘书
 }
@@ -23,31 +22,31 @@ export const fields: Field[] = [
     key: 'math',
     name: '数学',
     hand: 'math —',
-    motto: '给工程问题找数学的根。',
-    now: '每个专题十讲，可以从一个问题读起。',
+    motto: '信号分析、微积分与机器学习的数学基础。',
+    now: '四组讲义，每组十讲，可独立阅读。',
     emblem: 'riemann',
     books: [
       {
         title: '从复数到傅里叶变换',
-        tagline: '一声掌声只响一次，怎么会有那么多频率？',
+        tagline: '用复数表示旋转，把一段信号分解成不同频率的波，再用快速傅里叶变换减少计算量。',
         mathBook: 'complex_to_fft',
         date: '2026',
       },
       {
         title: '微积分的物理地图',
-        tagline: '从车轮走过的路，到穿过一张网的水流。',
+        tagline: '用导数刻画速度的变化，用积分计算位移、变力做的功和穿过曲面的通量。',
         mathBook: 'calculus_for_phiysics',
         date: '2026',
       },
       {
         title: '矩阵微分',
-        tagline: '算预测时用的矩阵，求梯度时为什么翻了个面？',
+        tagline: '以线性回归为例，逐步推导标量损失对矩阵的梯度，说明转置在推导中的由来。',
         mathBook: 'matrix-differentials',
         date: '2026',
       },
       {
         title: 'Little Math for RL',
-        tagline: '强化学习的数学基础。从打烊前的一份饭，讲到策略梯度和优势估计。',
+        tagline: '从马尔可夫决策过程和贝尔曼方程出发，推导策略梯度，比较几种估计优势函数的方法。',
         mathBook: 'little-math-for-rl',
         date: '2026',
       },
@@ -57,19 +56,17 @@ export const fields: Field[] = [
     key: 'physics',
     name: '物理',
     hand: 'physics —',
-    motto: '重学一遍，这次按朗道的顺序。',
-    now: '在挑第一块硬骨头：从 nabla 算子开始。',
+    motto: '从经典力学到连续场。',
+    now: '两组笔记分别按数学工具和教材章节组织。',
     emblem: 'nabla',
     books: [
       {
         title: 'nabla 算子的深刻理解',
-        tagline: '梯度、散度、旋度背后统一的那个东西',
-        date: '计划中',
+        tagline: '同一个微分算子作用于标量场和矢量场，分别得到梯度、散度和旋度。',
       },
       {
         title: '朗道十卷重学记录',
-        tagline: '一卷一卷啃，一卷一卷记',
-        date: '计划中',
+        tagline: '按《理论物理学教程》的卷次整理核心假设、公式推导和习题解法。',
       },
     ],
   },
@@ -77,19 +74,19 @@ export const fields: Field[] = [
     key: 'code',
     name: '系统设计',
     hand: 'systems —',
-    motto: '小而能读完的东西。',
+    motto: '从源码理解系统设计。',
     now: '一个终端模拟器，一个自动微分框架。',
     emblem: 'graph',
     books: [
       {
         title: 'mini-term',
-        tagline: 'Python + SDL2 的最小终端模拟器：PTY、ANSI 解析、虚拟屏、渲染，约一千一百行，配双语设计之书',
+        tagline: '用 Python 和 SDL2 实现终端模拟器。按键经伪终端送到 Shell，返回的字节流经解析后逐格绘制到窗口。',
         href: 'https://dontreadthisline.github.io/mini-term/',
         date: '2026',
       },
       {
         title: 'tinyautograd',
-        tagline: '从一次求导读懂计算图、惰性求值和 MLX 的分工。',
+        tagline: '在 MLX 上实现反向自动微分。计算图记录张量之间的依赖，反向遍历时累加各条路径传回的梯度。',
         href: 'https://dontreadthisline.github.io/tinyautograd/',
         date: '2026',
       },
@@ -99,43 +96,43 @@ export const fields: Field[] = [
     key: 'map',
     name: '地图',
     hand: 'maps —',
-    motto: '从一张街区图开始，看看地图怎样认路。',
-    now: '前两册讲空间索引和格网。后面四个项目分别处理路况、寻路、地址和骑行距离。',
+    motto: '地图上的位置、距离与路径。',
+    now: '前两册介绍空间索引和格网，后四个项目分别讨论交通事件、路径规划、反向地理编码和等距线。',
     emblem: 'globe',
     books: [
       {
         title: '索引大地',
-        tagline: '找最近的十家店，哪些街区可以跳过？从一次邻近查询看四叉树、KD 树和 R 树怎样缩小搜索范围。',
+        tagline: '以范围查询和最近邻搜索为例，比较四叉树、KD 树和 R 树划分空间与排除候选的方式。',
         href: 'https://dontreadthisline.github.io/index-lectures/',
         date: '2026',
       },
       {
         title: '铺满地球',
-        tagline: '地图放大一级，屏幕里换了哪些瓦片？沿着一条格网边界，看瓦片编号、Geohash 和 H3 怎样表示相邻的地方。',
+        tagline: '比较地图瓦片、Geohash 和 H3 的网格划分，解释位置编码、层级关系和邻格查找。',
         href: 'https://dontreadthisline.github.io/grid-lectures/',
         date: '2026',
       },
       {
         title: 'event-platform',
-        tagline: '两位司机先后报了同一处施工。系统怎样合并上报，听取路过司机的反馈，又在什么时候撤下标记？',
+        tagline: '交通事件的上报与核实。按时间和位置合并重复报告，结合途经司机的反馈，筛选沿途仍然有效的事件。',
         href: 'https://dontreadthisline.github.io/event-platform/',
         date: '2026',
       },
       {
         title: 'go-osr',
-        tagline: '从道路匹配到最短路搜索，比较按里程和按时间成本规划路线的差异，说明 Go 路由服务如何生成路线与导航指引。',
+        tagline: '用 Go 实现路网寻路。将起终点匹配到道路，比较最短距离与最低时间成本两种路线，再从路口分支生成导航信息。',
         href: 'https://dontreadthisline.github.io/go-osr/',
         date: '2026',
       },
       {
         title: 'rgeo',
-        tagline: '从市场天井向东走五米，定位就从书亭变成了市场。到第二十米才碰到墙。把这段路上的地址、距离和得分画在一起。',
+        tagline: '把经纬度转换为地名和地址。用空间索引查找附近的道路、建筑和商户，再结合距离与包含关系排列候选。',
         href: 'https://dontreadthisline.github.io/rgeo/',
         date: '2026',
       },
       {
         title: 'isodistance',
-        tagline: '从北京一处街口出发，沿路骑三公里。每五度选一个目的地，截出 23 个点。逐街检查，找到 181 个。两份记录可以叠在图上看。',
+        tagline: '给定出发点和骑行里程，沿路网求出恰好到达里程上限的位置，比较按方向采样和逐条道路搜索的漏点情况。',
         href: 'https://dontreadthisline.github.io/isodistance/',
         date: '2026',
       },
@@ -145,19 +142,17 @@ export const fields: Field[] = [
     key: 'llm',
     name: 'LLM',
     hand: 'llm —',
-    motto: '理解它，才配得上使唤它。',
-    now: '在攒：把用过的模型、工具与工作流写成一本手册。',
+    motto: '语言模型的原理与应用。',
+    now: '课程实验与编程实践。',
     emblem: 'attn',
     books: [
       {
         title: 'ai-project-genesis',
-        tagline: '实验驱动的 AI 课程：从概率基础到 Agentic RL（教材 + 实验代码 + Quarto 主题）',
-        date: '计划中',
+        tagline: '用可复现的实验串起概率模型、语言模型训练和智能体的强化学习。',
       },
       {
         title: '与模型协作的流水账',
-        tagline: 'Claude Code 的上下文编排、工具桥与验证闭环',
-        date: '计划中',
+        tagline: '记录在 Claude Code 中组织项目上下文、接入工具和核验代码改动的方法。',
       },
     ],
   },
@@ -165,19 +160,17 @@ export const fields: Field[] = [
     key: 'fp',
     name: '函数式',
     hand: 'fp —',
-    motto: '先把状态赶出去，再谈正确性。',
-    now: '在挑第一块硬骨头：λ 演算还是 SICP。',
+    motto: '用函数描述计算。',
+    now: '计算模型与程序设计。',
     emblem: 'lambda',
     books: [
       {
         title: 'λ 演算与组合子',
-        tagline: '从三条公理开始的计算模型',
-        date: '计划中',
+        tagline: '从变量、函数抽象和应用三种表达式出发，推演替换与归约，再用组合子表达同样的计算。',
       },
       {
         title: 'SICP 重读',
-        tagline: '用函数式的眼光重看一遍抽象',
-        date: '计划中',
+        tagline: '重读《计算机程序的构造和解释》，比较过程抽象、数据抽象和解释器对同一程序的不同描述。',
       },
     ],
   },

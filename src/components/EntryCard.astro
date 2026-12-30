@@ -1,10 +1,5 @@
 ---
-// EntryCard: 领域书架条目卡。
-//   有 href → ready（外链卡：箭头 + meta + 外链角标）
-//   无 href → soon（在攒卡：虚线边框 + 在攒徽章）
-// 视觉在主题 elements.css（.entry / .erow / .et 等）。
 import { existsSync } from 'node:fs';
-import StatusBadge from './StatusBadge.astro';
 import Scribble from './Scribble.astro';
 import type { FieldBook } from '../data/fields';
 
@@ -26,9 +21,7 @@ const href = preview
     </span>
     <p class="eg">{book.tagline}</p>
     <div class="meta-row">
-      {book.mathBook ? <span>阅读专题</span> : <StatusBadge status="读完了" />}
-      <span class="sep">/</span>
-      <span>{book.date}</span>
+      {book.date && <time>{book.date}</time>}
       {href !== preview && <Scribble kind="ext" />}
     </div>
   </a>
@@ -36,7 +29,6 @@ const href = preview
   <div class="entry soon">
     <span class="erow">
       <span class="et">{book.title}</span>
-      <StatusBadge status="在攒" />
     </span>
     <p class="eg">{book.tagline}</p>
   </div>

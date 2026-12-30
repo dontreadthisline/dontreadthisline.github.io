@@ -27,6 +27,7 @@ a:hover {color:var(--accent)}
 .masthead nav {gap:clamp(18px,2.7vw,44px);font-weight:650}
 .masthead nav a {display:grid;align-items:center;min-height:40px}
 .masthead nav svg {width:24px}
+.masthead nav .stage {width:clamp(36px,2.8vw,48px);aspect-ratio:4/3;position:relative;cursor:pointer;flex:none}
 .masthead nav :is([aria-current],a:hover) {text-decoration:underline;text-underline-offset:7px}
 .entry {display:block;padding:1.6rem 0;border-top:1px solid var(--line)}
 .erow {display:flex;align-items:center;gap:1rem}
@@ -45,6 +46,7 @@ a:hover .arr {translate:4px}
   .brand {font-size:20px;gap:6px}
   .brand img {width:29px;height:auto}
   .masthead nav {gap:4vw;font-size:14px}
+  .masthead nav .stage {width:30px}
   .masthead nav svg {width:20px}
 }
 @media (max-width:360px) {

@@ -55,6 +55,7 @@
   .landing {--edge:6vw}
   .landing .brand {font-size:20px}
   .landing .masthead nav {font-size:14px;gap:4vw}
+  .landing .masthead nav .stage {width:clamp(28px,7.5vw,34px)}
   .gallery {min-height:650px}
   .landing .masthead nav {gap:clamp(10px,3.5vw,22px)}
   .gallery .stage {inset:10% 0 41%}

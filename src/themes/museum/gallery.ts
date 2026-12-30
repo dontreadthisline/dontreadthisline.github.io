@@ -1,5 +1,5 @@
 import { mount } from './renderer';
-const stage=document.querySelector<HTMLElement>('.stage')!;
+const stage=document.querySelector<HTMLElement>('.gallery .stage')!;
 const art=mount(stage);
 const links=[...document.querySelectorAll<HTMLAnchorElement>('[data-key]')];
 const labels=[...document.querySelectorAll<HTMLElement>('[data-exhibit]')];

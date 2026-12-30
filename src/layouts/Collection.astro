@@ -29,6 +29,6 @@ const rail = Astro.slots.has('rail');
 
 <script>
   import { mount } from '../themes/museum/renderer';
-  const stage=document.querySelector<HTMLElement>('[data-study]')!;
+  const stage=document.querySelector<HTMLElement>('.collection .stage')!;
   mount(stage).show(stage.dataset.study!);
 </script>

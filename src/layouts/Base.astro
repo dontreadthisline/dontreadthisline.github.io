@@ -3,6 +3,7 @@ import 'katex/dist/katex.min.css';
 import '../themes/current.css';
 import { NAV, SITE_TITLE } from '../data/nav';
 import { favicon } from '../themes/current';
+import Stage from '../components/Stage.astro';
 
 interface Props {
   title: string;
@@ -23,14 +24,23 @@ const { title, description = '一个程序员的个人博客：作品与学习�
   <body class:list={{ landing }}>
     <header class="masthead">
       <a href="/" class="brand" aria-label="aha room 首页">
-        <img src={favicon} width="36" height="32" alt="" />{SITE_TITLE}
+        <img src={favicon} width="36" height="32" alt=""/>{SITE_TITLE}
       </a>
       <nav aria-label="主导航">
-        {NAV.map(({href,label}) => (
-          <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
+        {NAV.map(({href,label,study}) => (
+          <a href={href} aria-label={label} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>
+            <Stage study={study}/>
+          </a>
         ))}
       </nav>
     </header>
     <main><slot /></main>
   </body>
 </html>
+
+<script>
+  import { mount } from '../themes/museum/renderer';
+  document.querySelectorAll<HTMLElement>('.masthead .stage').forEach(stage => {
+    mount(stage).show(stage.dataset.study!);
+  });
+</script>

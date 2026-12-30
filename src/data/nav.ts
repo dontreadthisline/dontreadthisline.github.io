@@ -1,8 +1,8 @@
 export const SITE_TITLE = 'aha room';
 
 export const NAV = [
-  { href: '/notes/', label: '笔记' },
-  { href: '/books/', label: '书籍' },
-  { href: '/works/', label: '作品' },
-  { href: '/about/', label: '关于' },
+  { href: '/notes/', label: '笔记', study: 'notes' },
+  { href: '/books/', label: '书籍', study: 'books' },
+  { href: '/works/', label: '作品', study: 'works' },
+  { href: '/about/', label: '关于', study: 'about' },
 ];

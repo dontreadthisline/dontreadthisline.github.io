@@ -26,11 +26,12 @@ const fragment = `
 precision mediump float;
 varying mediump float energy;
 uniform mediump float halo;
+uniform mediump vec3 tint;
 void main(){
   vec2 v=gl_PointCoord*2.-1.;
   float d=dot(v,v);
   float gain=halo>0.? .093*exp(-3.5*d):1.05*(1.-smoothstep(.14,1.,d));
-  gl_FragColor=vec4(vec3(1.,.935,.88)*gain*energy,gain*energy);
+  gl_FragColor=vec4(tint*gain*energy,gain*energy);
 }`;
 
 function webgl(canvas:HTMLCanvasElement) {
@@ -47,7 +48,8 @@ function webgl(canvas:HTMLCanvasElement) {
   if(!gl.getProgramParameter(program,gl.LINK_STATUS)) {console.warn(gl.getProgramInfoLog(program));return;}
   gl.useProgram(program);
   const uniform=(name:string)=>gl.getUniformLocation(program,name);
-  const scale=uniform('scale'),motion=uniform('motion'),size=uniform('size'),halo=uniform('halo');
+  const scale=uniform('scale'),motion=uniform('motion'),size=uniform('size'),halo=uniform('halo'),tint=uniform('tint');
+  gl.uniform3f(tint,1.,.935,.88);
   const buffer=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   const position=gl.getAttribLocation(program,'position');
@@ -62,6 +64,9 @@ function webgl(canvas:HTMLCanvasElement) {
   gl.blendFunc(gl.ONE,gl.ONE);
   let count=0;
   return {
+    tint(r:number,g:number,b:number) {
+      gl.uniform3f(tint,r,g,b);
+    },
     upload(data:Float32Array) {
       gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
       count=data.length/5;
@@ -83,6 +88,8 @@ function webgl(canvas:HTMLCanvasElement) {
     }
   };
 }
+
+const TINTS:Record<string,[number,number,number]>={github:[1,.78,.36]};
 
 export function mount(stage:HTMLElement) {
   const canvas=stage.querySelector('canvas')!;
@@ -146,6 +153,8 @@ export function mount(stage:HTMLElement) {
       key=id;
       turn=drag=tilt=yaw=pitch=0;
       if(!gpu || canvas.hidden) return poster();
+      const [tr,tg,tb]=TINTS[id] ?? [1,.935,.88];
+      gpu.tint(tr,tg,tb);
       gpu.upload(sculpture(key));
       resize();
     }

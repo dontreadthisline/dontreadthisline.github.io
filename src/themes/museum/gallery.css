@@ -57,7 +57,7 @@
   .landing .masthead nav {font-size:14px;gap:4vw}
   .landing .masthead nav .stage {width:clamp(28px,7.5vw,34px)}
   .gallery {min-height:650px}
-  .landing .masthead nav {gap:clamp(10px,3.5vw,22px)}
+  .landing .masthead nav {gap:clamp(10px,3.5vw,22px);margin-right:0}
   .gallery .stage {inset:10% 0 41%}
   .labels {top:60%;left:var(--edge);transform:none}
   .edition {font-size:17px;margin-bottom:8px}

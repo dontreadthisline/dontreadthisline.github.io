@@ -1,8 +1,9 @@
 ---
-interface Props { study: string }
-const { study } = Astro.props;
+interface Props { study: string; poster?: string }
+const { study, poster } = Astro.props;
+const posterSrc = poster ?? `/museum/${study}.webp`;
 ---
 <div class="stage" data-study={study} aria-hidden="true">
   <canvas></canvas>
-  <noscript><img src={`/museum/${study}.webp`} alt=""/></noscript>
+  <noscript><img src={posterSrc} alt=""/></noscript>
 </div>

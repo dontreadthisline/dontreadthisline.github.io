@@ -5,4 +5,5 @@ export const NAV = [
   { href: '/books/', label: '书籍', study: 'books' },
   { href: '/works/', label: '作品', study: 'works' },
   { href: '/about/', label: '关于', study: 'about' },
+  { href: 'https://github.com/dontreadthisline', label: 'GitHub', study: 'github' },
 ];

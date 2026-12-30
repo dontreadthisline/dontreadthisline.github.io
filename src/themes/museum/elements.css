@@ -24,7 +24,7 @@ a:hover {color:var(--accent)}
   padding:26px 4.2vw; max-width:1440px;margin:auto;
 }
 .brand {gap:10px;font:700 24px/1 Arial,sans-serif;letter-spacing:-1px}
-.masthead nav {gap:clamp(18px,2.7vw,44px);font-weight:650}
+.masthead nav {gap:clamp(18px,2.7vw,44px);font-weight:650;margin-right:clamp(14px,1.8vw,36px)}
 .masthead nav a {display:grid;align-items:center;min-height:40px}
 .masthead nav svg {width:24px}
 .masthead nav .stage {width:clamp(36px,2.8vw,48px);aspect-ratio:4/3;position:relative;cursor:pointer;flex:none}
@@ -45,7 +45,7 @@ a:hover .arr {translate:4px}
   .masthead {padding:16px 5vw}
   .brand {font-size:20px;gap:6px}
   .brand img {width:29px;height:auto}
-  .masthead nav {gap:4vw;font-size:14px}
+  .masthead nav {gap:3.5vw;font-size:14px;margin-right:0}
   .masthead nav .stage {width:30px}
   .masthead nav svg {width:20px}
 }
